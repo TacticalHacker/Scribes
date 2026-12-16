@@ -138,6 +138,10 @@
             actions.appendChild(resume);
           }
           if (actions.childNodes.length) text.appendChild(actions);
+          // Tell readers which way the pages and panels run (the MANGA tag alone suggests right-to-left).
+          text.appendChild(el('p', 'read-dir', work.direction === 'rtl'
+            ? 'Reads right to left, like printed manga.'
+            : 'Reads left to right, like a webcomic.'));
           const keys = el('p', 'keys');
           keys.innerHTML = 'Keys: <kbd>J</kbd> <kbd>K</kbd> or <kbd>←</kbd> <kbd>→</kbd> turn pages · <kbd>N</kbd> notes';
           text.appendChild(keys);

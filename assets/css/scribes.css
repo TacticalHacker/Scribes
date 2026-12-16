@@ -364,6 +364,8 @@ body:not(.show-notes) .notes-only { display: none !important; }
 .work-head__blurb { margin: 16px 0 0; max-width: 46ch; font: 400 19px/1.55 var(--read); }
 .work-head__aside { margin: 16px 0 0; max-width: 56ch; font: italic 400 16px/1.55 var(--read); color: var(--muted); }
 .work-head__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.read-dir { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.read-dir + .keys { margin-top: 6px; }
 .keys { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 .keys kbd { font: 600 12px var(--imprint); padding: 3px 6px 1px; border: 1px solid var(--rule-strong); }
 @media (hover: none), (pointer: coarse) { .keys { display: none; } }
@@ -401,7 +403,7 @@ body:not(.show-notes) .notes-only { display: none !important; }
   position: absolute; inset: -10%;
   background-size: cover; background-position: 50% 50%;
   filter: blur(8px) saturate(0.8) brightness(1.25);
-  opacity: 0.5; /* over the panel's paper white: a light warm wall, never a dark mat */
+  opacity: 0.4; /* over the panel's paper white: a light warm wall, never a dark mat */
 }
 .panel--backdrop .panel__art { position: relative; mix-blend-mode: multiply; }
 .panel__placeholder {
