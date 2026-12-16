@@ -3,7 +3,7 @@
  * The source script is script.md in this folder. Dialogue here is taken from it word for word.
  * Art goes in art/ and is referenced as art: 'art/<file>' on a panel.
  *
- * Both scenes are storyboarded; panels with art: set have it. Art: art/cast/ (characters), art/setting/ (café, props), art/hands/, art/panels/ (two-shots).
+ * Both scenes are drawn: every panel has art. Art: art/cast/ (characters), art/setting/ (café, props), art/hands/, art/panels/ (two-shots).
  */
 Scribes.work({
   slug: 'dev-and-kiran',
@@ -49,8 +49,10 @@ Scribes.work({
         },
         {
           grid: [1, 3, 3, 1],
+          art: 'art/panels/p1-4-cloth.webp',
+          focus: '50% 30%',
           shot: 'Dev puts down the cloth, already in fix-it mode. Hands busy.',
-          bubbles: [{ who: 'Dev', text: 'I could make you a list of things to say to him.', at: 'top-left', w: 68 }],
+          bubbles: [{ who: 'Dev', text: 'I could make you a list of things to say to him.', at: 'top-right', tail: 'bl', w: 50 }],
         },
         {
           grid: [4, 3, 3, 1],
@@ -76,6 +78,8 @@ Scribes.work({
       panels: [
         {
           grid: [1, 1, 6, 1],
+          art: 'art/panels/p2-1-still-cup.webp',
+          focus: '50% 45%',
           shot: 'Kiran\'s hand stops. The teacup goes still. His shoulders drop.',
           bubbles: [{ who: 'Kiran', text: 'That he could tell I was tired.', at: 'top-right', w: 34 }],
         },
@@ -219,6 +223,8 @@ Scribes.work({
         },
         {
           grid: [1, 4, 6, 1],
+          art: 'art/panels/p4-6-spoon-floor.webp',
+          focus: '50% 85%',
           shot: 'Low angle: the spoon on the floor by the stool legs, their feet close together above it.',
           bubbles: [{ kind: 'narration', text: 'Neither of them went to pick it up.', at: 'top-left', w: 44 }],
         },
@@ -229,12 +235,16 @@ Scribes.work({
       panels: [
         {
           grid: [1, 1, 6, 1],
+          art: 'art/panels/p5-1-phone.webp',
+          focus: '50% 55%',
           shot: 'Dev\'s phone on the counter lights up as a song starts.',
           bubbles: [{ kind: 'narration', text: 'A song came on.', at: 'top-left' }],
           sfx: [{ text: '♪ ♫', at: [80, 45], size: 6, rotate: -6, quiet: true }],
         },
         {
           grid: [1, 2, 3, 1],
+          art: 'art/panels/p5-2-reaching.webp',
+          focus: '50% 40%',
           shot: 'Dev half-turns away, reaching for the phone to turn it off.',
         },
         {
