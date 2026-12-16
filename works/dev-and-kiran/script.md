@@ -50,20 +50,20 @@ A song came on. Dev reached for his phone to turn it off, but Kiran caught his w
 
 ## Character sheet
 
-These are design notes for the manga, separate from the story text.
+These are design notes for the manga, separate from the story text. The final designs are on the design sheet, `art/cast/design-sheet.webp`; cut-out figures and expressions are beside it in `art/cast/`.
 
 ### Dev
 
 The café guy who has a plan for everything except Kiran. He offers to fix the problem, then puts down the cloth, pulls up a stool and listens. Kiran makes him nervous enough to scrape the stool across the floor, but Dev asks for the kiss anyway.
 
-- **Look:** Late twenties. Tall and broad-shouldered, with a neat black side part and a long, sharp face. Cream shirt with rolled sleeves and a bottle-green apron with long ties.
+- **Look:** Late twenties, Japanese-Indian, 185 cm. Tall, athletic and broad-shouldered, with a sharp jaw and a neat black side part. Cream shirt with rolled sleeves, a bottle-green apron with long ties, black trousers and brown shoes.
 - **Acting:** Keep his hands busy when he's nervous. When he asks to kiss Kiran, let him hold eye contact.
 
 ### Kiran
 
 Tired from working nights, still sharp enough to roast the playlist. He wants to be heard, not managed. Once Dev listens, Kiran closes the distance and pulls him back by the apron strings.
 
-- **Look:** Late twenties. Shorter and stockier than Dev, with dark curls, a wider jaw and heavier brows. Rust overshirt over a plum tee and dark jeans.
+- **Look:** Late twenties, Indian, 175 cm. Compact, muscular and broad-chested, with thick wavy dark curls, heavy brows, a strong jaw and light stubble. Rust overshirt over a plum tee, dark jeans cuffed once and grey boots.
 - **Acting:** Give him one raised eyebrow when he teases. When he feels heard, let his shoulders drop and the teacup go still.
 
 ### Their dynamic
@@ -72,7 +72,7 @@ Tired from working nights, still sharp enough to roast the playlist. He wants to
 
 ## Colour manga notes
 
-- **Silhouettes:** Both should look strong, with Dev taller and Kiran more compact and muscular. Keep their shoulders and upper arms a little leaner so neither looks bulky. Their faces should tell them apart even in black and white.
+- **Silhouettes:** Both should look strong: Dev tall and athletic, Kiran compact, muscular and broad-chested, as on the design sheet. Their faces should tell them apart even in black and white.
 - **Setting:** Keep the warm, rainy café and the green-and-rust wardrobe contrast. The scene takes place after closing.
 - **Opening panels:** Start with the cup between them. Let the first scene end on Dev's open hand and Kiran reaching for it.
 - **Continuation panels:** Let the stool scrape, the spoon clatter and the song do some of the talking. Close on Kiran pulling Dev back by the apron strings and saving the playlist joke for tomorrow.

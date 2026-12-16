@@ -161,7 +161,7 @@ Scribes.work({
           shot: 'Kiran, small smile, already leaning in.',
           bubbles: [
             { who: 'Kiran', text: 'Yes.', at: 'top-right', tail: 'bl' },
-            { who: 'Kiran', text: 'And if you\'re still thinking about the speech, make it two.', at: 'bottom-left', tail: 'tr', w: 70 },
+            { who: 'Kiran', text: 'And if you\'re still thinking about the speech, make it two.', at: [4, 48], tail: 'tr', w: 70 },
           ],
         },
         {
@@ -173,7 +173,7 @@ Scribes.work({
           grid: [4, 3, 3, 1],
           shot: 'The second kiss, deeper. Close on Kiran\'s hand reaching back for the counter edge, knocking the spoon off.',
           bubbles: [{ kind: 'narration', text: 'The second had Kiran reaching behind him for the counter and knocking his spoon to the floor.', at: 'top-right', w: 80 }],
-          sfx: [{ text: 'clatter', at: [70, 78], size: 6, rotate: 10 }],
+          sfx: [{ text: 'clatter', at: [70, 58], size: 6, rotate: 10 }],
         },
         {
           grid: [1, 4, 6, 1],
