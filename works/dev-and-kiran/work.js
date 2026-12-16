@@ -1,6 +1,7 @@
 /*
  * A Little Closer (もう少し近くへ): a manga by babua, about Dev and Kiran.
  * The source script is script.md in this folder. Dialogue here is taken from it word for word.
+ * Captions are trimmed where the art already shows the moment: let the pictures carry silent beats.
  * Art goes in art/ and is referenced as art: 'art/<file>' on a panel.
  *
  * Both scenes are drawn: every panel has art. Art: art/cast/ (characters), art/setting/ (café, props), art/hands/, art/panels/ (two-shots).
@@ -123,8 +124,7 @@ Scribes.work({
           art: 'art/panels/p2-4-quiet-beat.webp',
           alt: 'The two of them sit at the counter in the quiet café, looking at each other.',
           focus: '50% 30%',
-          shot: 'Quiet beat. Both sitting, the fridge humming behind them.',
-          bubbles: [{ kind: 'narration', text: 'For a minute they just sat there.', at: 'top-left', w: 46, phone: { at: [0,64], w: 52 } }],
+          shot: 'Quiet beat. Both sitting, the fridge humming behind them. No caption: the art shows the pause.',
           sfx: [{ text: 'hmmmmm', at: [92, 42], size: 3.4, rotate: 0, quiet: true }],
         },
         {
@@ -152,24 +152,18 @@ Scribes.work({
     },
     {
       title: 'Scene 2 · A little closer',
-      rows: 4,
+      // Timing: no reaction shot before the scrape, so the SKRRRT is Dev's first reaction.
+      // After "Very smooth", two silent panels: Dev pretends to be busy, Kiran quietly catches him.
+      rows: 5,
       panels: [
         {
-          grid: [1, 1, 4, 1],
+          grid: [1, 1, 6, 1],
           art: 'art/hands/knuckles.webp',
           alt: 'Their clasped hands, one thumb resting over the other\'s knuckles.',
           phone: { head: 12, focus: '50% 0%' },
           focus: '50% 55%',
           shot: 'Close-up on the counter: Kiran\'s thumb rubbing over Dev\'s knuckles, the cup pushed aside.',
-          bubbles: [{ who: 'Kiran', text: 'You can come a little closer, you know.', at: 'top-left', tail: 'br', w: 62, phone: { at: [0,0], w: 64 } }],
-        },
-        {
-          grid: [5, 1, 2, 1],
-          art: 'art/cast/dev-startled.webp',
-          alt: 'Dev stares, wide-eyed and blushing.',
-          backdrop: 'art/setting/cafe.webp', backdropFocus: '6% 50%',
-          focus: '50% 35%',
-          shot: 'Dev, caught off guard: eyes wide, ears going red. (Sheet: Startled.)',
+          bubbles: [{ who: 'Kiran', text: 'You can come a little closer, you know.', at: 'top-left', tail: 'br', w: 34, phone: { at: [0,0], w: 64 } }],
         },
         {
           grid: [1, 2, 4, 2],
@@ -191,15 +185,34 @@ Scribes.work({
         },
         {
           grid: [5, 3, 2, 1],
+          // Stand-in art: the page 1 cloth panel, cropped to the cloth and the counter. Redraw as Dev,
+          // standing on the customer side, wiping the spotless counter with exaggerated calm.
+          art: 'art/panels/p1-4-cloth.webp',
+          alt: 'Dev wipes the counter with a cloth, eyes down, though it is already clean.',
+          phone: { focus: '78% 70%' },
+          focus: '78% 70%',
+          shot: 'Silent. Dev grabs the cloth and wipes the already spotless counter, trying very hard to look unbothered.',
+          sfx: [{ text: 'squeak squeak', at: [50, 88], size: 3.4, rotate: -4, quiet: true }],
+        },
+        {
+          grid: [1, 4, 3, 1],
+          art: 'art/hands/teacup.webp',
+          alt: 'Kiran\'s hand quietly slides his teacup out of the way.',
+          phone: { head: 12, focus: '50% 0%' },
+          focus: '50% 60%',
+          shot: 'Silent. Kiran, without a word, slides his cup out of the way of the cloth. He has caught him.',
+        },
+        {
+          grid: [4, 4, 3, 1],
           art: 'art/cast/dev-flustered.webp',
           alt: 'Dev looks away, red-faced and sweating.',
           backdrop: 'art/setting/cafe.webp', backdropFocus: '6% 50%',
           focus: '50% 35%',
-          shot: 'Dev standing, looking away, fussing with an apron tie.',
-          bubbles: [{ who: 'Dev', text: 'I had a whole speech planned.', at: 'bottom-left', tail: 'tr', w: 74, phone: { at: [15,84], w: 56, tail: 'tr' } }],
+          shot: 'Dev gives up the act: looking away, red to the ears, fussing with an apron tie.',
+          bubbles: [{ who: 'Dev', text: 'I had a whole speech planned.', at: 'bottom-left', tail: 'tr', w: 50, phone: { at: [15,84], w: 56, tail: 'tr' } }],
         },
         {
-          grid: [1, 4, 6, 1],
+          grid: [1, 5, 6, 1],
           art: 'art/panels/p3-6-two-shot.webp',
           alt: 'Dev stands with his hands at his apron strings, blushing; Kiran sits on a stool, smiling up at him.',
           phone: { ar: 1.2 },
@@ -260,8 +273,7 @@ Scribes.work({
           alt: 'A hand reaching along the counter sends a teaspoon flying.',
           phone: { head: 20, focus: '50% 0%' },
           focus: '50% 50%',
-          shot: 'The second kiss, deeper. Close on Kiran\'s hand reaching back for the counter edge, knocking the spoon off.',
-          bubbles: [{ kind: 'narration', text: 'The second had Kiran reaching behind him for the counter and knocking his spoon to the floor.', at: 'top-right', w: 80, phone: { at: [100,0], w: 90 } }],
+          shot: 'The second kiss, deeper. Close on Kiran\'s hand reaching back for the counter edge, knocking the spoon off. No caption: the clatter says it.',
           sfx: [{ text: 'clatter', at: [70, 58], size: 6, rotate: 10 }],
         },
         {
@@ -282,8 +294,8 @@ Scribes.work({
           art: 'art/panels/p5-1-phone.webp',
           alt: 'A phone lights up on the counter with a music player, next to a folded cloth and an apron.',
           focus: '50% 55%',
-          shot: 'Dev\'s phone on the counter lights up as a song starts.',
-          bubbles: [{ kind: 'narration', text: 'A song came on.', at: 'top-left', phone: { at: [0,0], w: 44 } }],
+          shot: 'Dev\'s phone on the counter lights up as a song starts. The caption names the song, so the playlist joke has something to land on. (Lettering stays out of the art.)',
+          bubbles: [{ kind: 'narration', text: 'Now playing: Latte Love (slowed + reverb)', at: 'top-left', w: 40, phone: { at: [0,0], w: 64 } }],
           sfx: [{ text: '♪ ♫', at: [80, 45], size: 6, rotate: -6, quiet: true }],
         },
         {

@@ -30,6 +30,8 @@ Dev got up so fast his stool scraped across the floor.
 
 "Very smooth," Kiran said.
 
+Dev picked up the cloth and started wiping the counter, which was already clean. Kiran moved his cup out of the way without a word.
+
 "I had a whole speech planned."
 
 "What happened to it?"
@@ -44,7 +46,7 @@ Kiran's smile softened. "Then ask me the thing you actually want to ask."
 
 The first kiss was soft enough to be a question. The second had Kiran reaching behind him for the counter and knocking his spoon to the floor. Neither of them went to pick it up.
 
-A song came on. Dev reached for his phone to turn it off, but Kiran caught his wrist.
+A song came on. Now playing: Latte Love (slowed + reverb). Dev reached for his phone to turn it off, but Kiran caught his wrist.
 
 "Leave it," he said, pulling him back by the apron strings. "I can make fun of your playlist tomorrow."
 
