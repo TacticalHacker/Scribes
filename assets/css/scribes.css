@@ -513,7 +513,7 @@ a { color: inherit; }
 .next-card h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 600; font-size: 24px; color: var(--cream); }
 .next-card p { margin: 0; }
 
-.cast { width: var(--sheet); padding-top: 32px; border-top: 1px solid var(--line); }
+.cast { width: var(--sheet); scroll-margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--line); }
 .cast__heading { margin: 0 0 22px; font-family: var(--display); font-weight: 600; font-size: 30px; color: var(--paper); }
 .cast__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
 .cast-card { padding: 20px; background: var(--night-2); border: 1px solid var(--line); border-radius: 6px; }
