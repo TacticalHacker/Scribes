@@ -44,8 +44,8 @@ Scribes.work({
           focus: '50% 0%',
           shot: 'Kiran, chin low, tired eyes, not looking up.',
           bubbles: [
-            { who: 'Kiran', text: 'I told my boss I can\'t keep working nights.', at: 'top-left', tail: 'bl', w: 50 },
-            { who: 'Kiran', text: 'He asked if I\'d tried going to bed earlier.', at: 'top-right', tail: 'br', w: 44 },
+            { who: 'Kiran', text: 'I told my boss I can\'t keep working nights.', at: 'top-left', tail: 'bl', w: 47 },
+            { who: 'Kiran', text: 'He asked if I\'d tried going to bed earlier.', at: 'top-right', tail: 'br', w: 41 },
           ],
         },
         {
