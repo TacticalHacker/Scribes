@@ -3,7 +3,7 @@
  * The source script is script.md in this folder. Dialogue here is taken from it word for word.
  * Art goes in art/ and is referenced as art: 'art/<file>' on a panel.
  *
- * Both scenes are storyboarded; panels with art: set have it. Designs: art/cast/ (characters), art/setting/ (café, props), art/hands/.
+ * Both scenes are storyboarded; panels with art: set have it. Art: art/cast/ (characters), art/setting/ (café, props), art/hands/, art/panels/ (two-shots).
  */
 Scribes.work({
   slug: 'dev-and-kiran',
@@ -61,10 +61,12 @@ Scribes.work({
         },
         {
           grid: [1, 4, 6, 1],
+          art: 'art/panels/p1-6-stool.webp',
+          focus: '50% 0%',
           shot: 'Dev pulls up a stool on the customer side and sits. Level with Kiran now.',
           bubbles: [
-            { who: 'Dev', text: 'Okay.', at: [8, 0], tail: 'bl' },
-            { who: 'Dev', text: 'What did you want him to say?', at: [100, 30], tail: 'bl', w: 30 },
+            { who: 'Dev', text: 'Okay.', at: [4, 0], tail: 'br' },
+            { who: 'Dev', text: 'What did you want him to say?', at: [2, 58], tail: 'tr', w: 24 },
           ],
         },
       ],
@@ -97,8 +99,10 @@ Scribes.work({
         {
           grid: [1, 3, 3, 1],
           frame: 'none',
+          art: 'art/panels/p2-4-quiet-beat.webp',
+          focus: '50% 30%',
           shot: 'Quiet beat. Both sitting, the fridge humming behind them.',
-          bubbles: [{ kind: 'narration', text: 'For a minute they just sat there.', at: 'top-left', w: 70 }],
+          bubbles: [{ kind: 'narration', text: 'For a minute they just sat there.', at: 'top-left', w: 46 }],
           sfx: [{ text: 'hmmmmm', at: [92, 42], size: 3.4, rotate: 0, quiet: true }],
         },
         {
@@ -138,31 +142,35 @@ Scribes.work({
           shot: 'Dev, caught off guard: eyes wide, ears going red. (Sheet: Startled.)',
         },
         {
-          grid: [1, 2, 6, 1],
+          grid: [1, 2, 4, 2],
           frame: 'heavy',
+          art: 'art/panels/p3-3-shoots-up.webp',
+          focus: '35% 50%',
           shot: 'Dev shoots up off the stool so fast it scrapes back across the floor. Motion lines, the stool skidding.',
-          sfx: [{ text: 'SKRRRT', at: [80, 45], size: 9, rotate: -8 }],
+          sfx: [{ text: 'SKRRRT', at: [10, 88], size: 7, rotate: -8 }],
         },
         {
-          grid: [1, 3, 3, 1],
+          grid: [5, 2, 2, 1],
           art: 'art/cast/kiran-smirk.webp',
           focus: '50% 30%',
           shot: 'Kiran, deadpan, one raised eyebrow. (Sheet: Knowing Smirk.)',
           bubbles: [{ who: 'Kiran', text: 'Very smooth.', at: 'top-right', tail: 'bl' }],
         },
         {
-          grid: [4, 3, 3, 1],
+          grid: [5, 3, 2, 1],
           art: 'art/cast/dev-flustered.webp',
           focus: '50% 35%',
           shot: 'Dev standing, looking away, fussing with an apron tie.',
-          bubbles: [{ who: 'Dev', text: 'I had a whole speech planned.', at: 'top-left', w: 66 }],
+          bubbles: [{ who: 'Dev', text: 'I had a whole speech planned.', at: 'bottom-left', tail: 'tr', w: 74 }],
         },
         {
           grid: [1, 4, 6, 1],
+          art: 'art/panels/p3-6-two-shot.webp',
+          focus: '50% 35%',
           shot: 'Two-shot across the counter: Kiran seated, looking up; Dev standing over him, still red.',
           bubbles: [
-            { who: 'Kiran', text: 'What happened to it?', at: [8, 0], tail: 'bl' },
-            { who: 'Dev', text: 'You looked at me like that.', at: [100, 30], tail: 'br', w: 32 },
+            { who: 'Kiran', text: 'What happened to it?', at: [100, 0], tail: 'bl' },
+            { who: 'Dev', text: 'You looked at me like that.', at: [2, 62], tail: 'tr', w: 22 },
           ],
         },
       ],
@@ -186,14 +194,18 @@ Scribes.work({
         },
         {
           grid: [4, 2, 3, 1],
+          art: 'art/panels/p4-3-leaning-in.webp',
+          focus: '50% 30%',
           shot: 'Kiran, small smile, already leaning in.',
           bubbles: [
-            { who: 'Kiran', text: 'Yes.', at: 'top-right', tail: 'bl' },
-            { who: 'Kiran', text: 'And if you\'re still thinking about the speech, make it two.', at: [4, 48], tail: 'tr', w: 70 },
+            { who: 'Kiran', text: 'Yes.', at: [50, 0], tail: 'br' },
+            { who: 'Kiran', text: 'And if you\'re still thinking about the speech, make it two.', at: 'bottom-left', tail: 'tr', w: 52 },
           ],
         },
         {
           grid: [1, 3, 3, 1],
+          art: 'art/panels/p4-4-first-kiss.webp',
+          focus: '50% 30%',
           shot: 'The first kiss, in profile over the counter. Soft and careful, eyes closed.',
           bubbles: [{ kind: 'narration', text: 'The first kiss was soft enough to be a question.', at: 'top-left', w: 70 }],
         },
