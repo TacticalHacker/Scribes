@@ -102,13 +102,14 @@
     return { chapters: work.chapters.length, words: count, minutes: Math.max(1, Math.round(count / 230)) };
   };
 
-  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  // Non-breaking spaces keep a count with its unit when a ticket wraps.
+  function plural(n, one, many) { return n + '\u00a0' + (n === 1 ? one : many); }
 
   Scribes.lengthLabel = function (work) {
     const s = Scribes.stats(work);
     if (work.format === 'manga') return plural(s.pages, 'page', 'pages');
     if (work.format === 'novel') return plural(s.chapters, 'chapter', 'chapters');
-    return s.minutes + ' min read';
+    return s.minutes + '\u00a0min\u00a0read';
   };
 
   Scribes.statusLabel = function (work) {
