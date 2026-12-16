@@ -417,9 +417,21 @@
     h.id = 'cast-title';
     section.appendChild(h);
 
+    // Character art from the work's folder; a missing file just leaves no picture.
+    function castImage(src, cls, alt) {
+      const img = el('img', cls);
+      img.src = 'works/' + work.slug + '/' + src;
+      img.alt = alt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.onerror = function () { warn(work.slug + ' cast', 'missing art ' + src); img.remove(); };
+      return img;
+    }
+
     const grid = el('div', 'cast__grid');
     cast.forEach(function (c) {
       const card = el('article', 'cast-card');
+      if (c.portrait) card.appendChild(castImage(c.portrait, 'cast-card__portrait', c.portraitAlt || 'Full-length design of ' + c.name));
       const head = el('header', 'cast-card__head');
       head.appendChild(el('h3', 'cast-card__name', c.name));
       if (c.role) head.appendChild(el('span', 'chip notes-only', c.role));
@@ -447,6 +459,16 @@
         });
         brief.appendChild(sw);
       }
+      if (c.expressions && c.expressions.length) {
+        const ex = el('ul', 'expressions');
+        c.expressions.forEach(function (x) {
+          const li = el('li', 'expression');
+          li.appendChild(castImage(x.art, 'expression__art', c.name + ', ' + x.name));
+          li.appendChild(el('span', 'expression__name', x.name));
+          ex.appendChild(li);
+        });
+        brief.appendChild(ex);
+      }
       if (brief.childNodes.length) card.appendChild(brief);
       grid.appendChild(card);
     });
@@ -458,6 +480,7 @@
       notes.forEach(function (n) {
         const block = el('div', 'note-block');
         block.appendChild(el('h4', 'note-block__title', n.title));
+        if (n.image) block.appendChild(castImage(n.image, 'note-block__image', n.alt || n.title));
         (Array.isArray(n.text) ? n.text : [n.text]).forEach(function (t) { block.appendChild(el('p', null, t)); });
         wrap.appendChild(block);
       });

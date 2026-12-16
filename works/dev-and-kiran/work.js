@@ -3,7 +3,7 @@
  * The source script is script.md in this folder. Dialogue here is taken from it word for word.
  * Art goes in art/ and is referenced as art: 'art/<file>' on a panel.
  *
- * Scene 1 is storyboarded (no art yet). Scene 2 is written but not storyboarded.
+ * Both scenes are storyboarded (no panel art yet). Character designs live in art/cast/.
  */
 Scribes.work({
   slug: 'dev-and-kiran',
@@ -104,33 +104,143 @@ Scribes.work({
         },
       ],
     },
+    {
+      title: 'Scene 2 · A little closer',
+      rows: 4,
+      panels: [
+        {
+          grid: [1, 1, 4, 1],
+          shot: 'Close-up on the counter: Kiran\'s thumb rubbing over Dev\'s knuckles, the cup pushed aside.',
+          bubbles: [{ who: 'Kiran', text: 'You can come a little closer, you know.', at: 'top-left', w: 62 }],
+        },
+        {
+          grid: [5, 1, 2, 1],
+          shot: 'Dev, caught off guard: eyes wide, ears going red. (Sheet: Flustered.)',
+        },
+        {
+          grid: [1, 2, 6, 1],
+          frame: 'heavy',
+          shot: 'Dev shoots up off the stool so fast it scrapes back across the floor. Motion lines, the stool skidding.',
+          sfx: [{ text: 'SKRRRT', at: [80, 45], size: 9, rotate: -8 }],
+        },
+        {
+          grid: [1, 3, 3, 1],
+          shot: 'Kiran, deadpan, one raised eyebrow. (Sheet: Knowing Smirk.)',
+          bubbles: [{ who: 'Kiran', text: 'Very smooth.', at: 'top-right', tail: 'bl' }],
+        },
+        {
+          grid: [4, 3, 3, 1],
+          shot: 'Dev standing, looking away, fussing with an apron tie.',
+          bubbles: [{ who: 'Dev', text: 'I had a whole speech planned.', at: 'top-left', w: 66 }],
+        },
+        {
+          grid: [1, 4, 6, 1],
+          shot: 'Two-shot across the counter: Kiran seated, looking up; Dev standing over him, still red.',
+          bubbles: [
+            { who: 'Kiran', text: 'What happened to it?', at: [8, 0], tail: 'bl' },
+            { who: 'Dev', text: 'You looked at me like that.', at: [100, 30], tail: 'br', w: 32 },
+          ],
+        },
+      ],
+    },
+    {
+      rows: 4,
+      panels: [
+        {
+          grid: [1, 1, 6, 1],
+          shot: 'Kiran\'s smile softens. Shoulders loose, looking up at Dev. (Sheet: Unapologetic / Intent.)',
+          bubbles: [{ who: 'Kiran', text: 'Then ask me the thing you actually want to ask.', at: 'top-left', w: 44 }],
+        },
+        {
+          grid: [1, 2, 3, 1],
+          shot: 'Dev, head slightly lowered, holding steady eye contact. (Sheet: Earnest / Asking.)',
+          bubbles: [{ who: 'Dev', text: 'Can I kiss you?', at: 'top-left' }],
+        },
+        {
+          grid: [4, 2, 3, 1],
+          shot: 'Kiran, small smile, already leaning in.',
+          bubbles: [
+            { who: 'Kiran', text: 'Yes.', at: 'top-right', tail: 'bl' },
+            { who: 'Kiran', text: 'And if you\'re still thinking about the speech, make it two.', at: 'bottom-left', tail: 'tr', w: 70 },
+          ],
+        },
+        {
+          grid: [1, 3, 3, 1],
+          shot: 'The first kiss, in profile over the counter. Soft and careful, eyes closed.',
+          bubbles: [{ kind: 'narration', text: 'The first kiss was soft enough to be a question.', at: 'top-left', w: 70 }],
+        },
+        {
+          grid: [4, 3, 3, 1],
+          shot: 'The second kiss, deeper. Close on Kiran\'s hand reaching back for the counter edge, knocking the spoon off.',
+          bubbles: [{ kind: 'narration', text: 'The second had Kiran reaching behind him for the counter and knocking his spoon to the floor.', at: 'top-right', w: 80 }],
+          sfx: [{ text: 'clatter', at: [70, 78], size: 6, rotate: 10 }],
+        },
+        {
+          grid: [1, 4, 6, 1],
+          shot: 'Low angle: the spoon on the floor by the stool legs, their feet close together above it.',
+          bubbles: [{ kind: 'narration', text: 'Neither of them went to pick it up.', at: 'top-left', w: 44 }],
+        },
+      ],
+    },
+    {
+      rows: 4,
+      panels: [
+        {
+          grid: [1, 1, 6, 1],
+          shot: 'Dev\'s phone on the counter lights up as a song starts.',
+          bubbles: [{ kind: 'narration', text: 'A song came on.', at: 'top-left' }],
+          sfx: [{ text: '♪ ♫', at: [80, 45], size: 6, rotate: -6, quiet: true }],
+        },
+        {
+          grid: [1, 2, 3, 1],
+          shot: 'Dev half-turns away, reaching for the phone to turn it off.',
+        },
+        {
+          grid: [4, 2, 3, 1],
+          shot: 'Close on Kiran\'s hand catching Dev\'s wrist.',
+          bubbles: [{ who: 'Kiran', text: 'Leave it.', at: 'top-right', tail: 'bl' }],
+        },
+        {
+          grid: [1, 3, 6, 2],
+          shot: 'Final panel: Kiran pulls Dev back by the apron strings, close, grinning; Dev flustered and giving in. (Reference: the counter scene on the design sheet.)',
+          bubbles: [{ who: 'Kiran', text: 'I can make fun of your playlist tomorrow.', at: 'top-right', tail: 'bl', w: 40 }],
+        },
+      ],
+    },
   ],
-
-  next: {
-    title: 'Scene 2 · A little closer',
-    text: 'The next scene is on its way.',
-  },
 
   characters: [
     {
       name: 'Dev',
       role: 'Uke',
-      // look, acting, swatches and role are the artist's brief (Notes on).
+      // portrait shows to readers; look, acting, swatches, expressions and role are the artist's brief (Notes on).
+      portrait: 'art/cast/dev.webp',
       summary: 'The café guy who has a plan for everything except Kiran.',
-      look: 'Late twenties. Tall and broad-shouldered, neat black side part, long sharp face. Cream shirt with rolled sleeves, bottle-green apron with long ties.',
-      acting: 'Keep his hands busy when he\'s nervous. When he asks to kiss Kiran, let him hold eye contact.',
+      look: 'Late twenties, Japanese-Indian, 185 cm. Tall, athletic and broad-shouldered, sharp jaw, neat black side part. Cream shirt with rolled sleeves, bottle-green apron with long ties, black trousers, brown shoes.',
+      acting: 'Keep his hands busy when he\'s nervous: the cloth, the apron ties. When he asks to kiss Kiran, let him hold eye contact.',
       swatches: [
         { name: 'Shirt', hex: '#efe6d2' },
         { name: 'Apron', hex: '#2f5a45' },
         { name: 'Hair', hex: '#1d1b1a' },
       ],
+      expressions: [
+        { name: 'Focused', art: 'art/cast/dev-focused.webp' },
+        { name: 'Flustered', art: 'art/cast/dev-flustered.webp' },
+        { name: 'Earnest / asking', art: 'art/cast/dev-asking.webp' },
+      ],
     },
     {
       name: 'Kiran',
       role: 'Seme',
+      portrait: 'art/cast/kiran.webp',
       summary: 'Tired from working nights, still sharp enough to roast the playlist.',
-      look: 'Late twenties. Shorter and stockier than Dev, dark curls, wider jaw, heavier brows. Rust overshirt over a plum tee, dark jeans.',
+      look: 'Late twenties, Indian, 175 cm. Compact, muscular and broad-chested, thick wavy dark curls, heavy brows, strong jaw, light stubble. Rust overshirt over a plum tee, dark jeans cuffed once, grey boots.',
       acting: 'One raised eyebrow when he teases. When he feels heard, his shoulders drop and the teacup goes still.',
+      expressions: [
+        { name: 'Knowing smirk', art: 'art/cast/kiran-smirk.webp' },
+        { name: 'Tired', art: 'art/cast/kiran-tired.webp' },
+        { name: 'Intent', art: 'art/cast/kiran-intent.webp' },
+      ],
       swatches: [
         { name: 'Overshirt', hex: '#b4532a' },
         { name: 'Tee', hex: '#5b3150' },
@@ -142,7 +252,15 @@ Scribes.work({
   // Shown only with Notes on (the artist's brief). May contain spoilers.
   artistNotes: [
     {
+      title: 'Design sheet',
+      image: 'art/cast/design-sheet.webp',
+      alt: 'The Dev and Kiran character design sheet: full figures, expressions, height lineup and the counter scene.',
+      text: 'The final character designs. Match faces, builds and wardrobe to this sheet.',
+    },
+    {
       title: 'Their dynamic',
+      image: 'art/cast/counter.webp',
+      alt: 'Kiran leaning on the counter, idly catching Dev\'s apron tie while Dev blushes and looks away.',
       text: [
         'Dev asks for the kiss. Kiran pulls him back by the apron strings and makes him forget the speech he had planned. Let the taller one blush.',
         'The contrast is in how they flirt: Dev thinks through every word; Kiran pulls him closer.',
@@ -151,7 +269,7 @@ Scribes.work({
     {
       title: 'Colour manga notes',
       text: [
-        'Silhouettes: both strong, Dev taller, Kiran more compact and muscular. Keep shoulders and upper arms a little leaner so neither looks bulky. Faces should tell them apart even in black and white.',
+        'Silhouettes: both strong, Dev tall and athletic, Kiran compact, muscular and broad-chested, as on the design sheet. Faces should tell them apart even in black and white.',
         'Setting: the warm, rainy café after closing, with the green-and-rust wardrobe contrast.',
         'Opening panels: start with the cup between them. End the first scene on Dev\'s open hand and Kiran reaching for it.',
         'Continuation panels: let the stool scrape, the spoon clatter and the song do some of the talking. Close on Kiran pulling Dev back by the apron strings and saving the playlist joke for tomorrow.',
