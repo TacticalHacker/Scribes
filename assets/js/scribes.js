@@ -148,8 +148,7 @@
 
   Scribes.ticketNode = function (work, className) {
     const p = el('p', 'ticket' + (className ? ' ' + className : ''));
-    Scribes.ticket(work).forEach(function (fact, i) {
-      if (i) p.appendChild(el('span', 'ticket__dot', '·'));
+    Scribes.ticket(work).forEach(function (fact) {
       p.appendChild(el('span', 'ticket__fact', fact));
     });
     return p;

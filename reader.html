@@ -252,10 +252,8 @@
 
         const section = el('section', 'chapter');
         if (multi || chapter.title) {
-          const h = el('h2', 'chapter__title');
-          if (multi) h.appendChild(el('span', 'chapter__num', 'Chapter ' + ch));
-          if (chapter.title) h.appendChild(document.createTextNode(chapter.title));
-          section.appendChild(h);
+          const name = chapter.title || 'Chapter ' + ch;
+          section.appendChild(el('h2', 'chapter__title', multi ? ch + ' · ' + name : name));
         }
         const prose = el('div', 'prose');
         Scribes.renderMarkdown(chapter.text, prose);

@@ -176,6 +176,8 @@ body:not(.show-notes) .notes-only { display: none !important; }
   text-transform: uppercase;
   color: var(--muted);
 }
+.ticket__fact { white-space: nowrap; }
+.ticket__fact + .ticket__fact::before { content: "·"; margin-right: 10px; color: var(--quiet); }
 .ticket__fact:first-child { color: var(--cream); }
 .ticket__fact:first-child::before {
   content: "";
@@ -186,7 +188,6 @@ body:not(.show-notes) .notes-only { display: none !important; }
   background: var(--band);
   vertical-align: 0.05em;
 }
-.ticket__dot { color: var(--quiet); }
 
 .read-btn {
   display: inline-flex;
@@ -255,6 +256,7 @@ body:not(.show-notes) .notes-only { display: none !important; }
 }
 .shelf__item a { display: block; text-decoration: none; }
 .shelf__item .ticket { margin-top: 14px; font-size: 13px; gap: 0 8px; }
+.shelf__item .ticket__fact + .ticket__fact::before { margin-right: 8px; }
 @media (prefers-reduced-motion: no-preference) {
   .shelf__item .cover { transition: transform 0.4s var(--ease-out); }
   .shelf__item a:hover .cover { transform: translateY(-6px); }
@@ -552,7 +554,6 @@ body:not(.show-notes) .notes-only { display: none !important; }
 
 .chapter { margin-top: 48px; }
 .chapter__title { margin: 0 0 1.4em; font: 700 clamp(26px, 3.4vw, 34px)/1.15 var(--imprint); letter-spacing: 0.01em; color: var(--cream); }
-.chapter__num { display: block; margin-bottom: 10px; font-size: 14px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
 .prose {
   font: 400 1.1875rem/1.72 var(--read);
   color: var(--text);

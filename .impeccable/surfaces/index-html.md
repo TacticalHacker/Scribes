@@ -5,6 +5,13 @@ primary_target: "index.html"
 related_targets: ["reader.html"]
 ---
 
+---
+version: 1
+slug: "index-html"
+primary_target: "index.html"
+related_targets: ["reader.html"]
+---
+
 # Scribes library and reader
 
 ## Scope
@@ -54,7 +61,8 @@ Public readers, mostly on phones, opening a shared link to read one work, then b
   - A grid with the newest work's cover at about 40% width on the left.
   - On the right: the newest-label, the title at display scale, the ticket, the blurb, and a solid band-colour "Read" action.
   - The library shelf starts just below the fold.
-- Phone: the cover stacks above the text, and the Read action sits in the first screen.
+- Phone: the Read action sits in the first screen. Adaptation, recorded after the finish review: a stacked cover pushed Read below a 390x844 screen, so on phones the cover (40% width) sits beside the title and ticket, with the blurb and Read full-width below it.
+- Format links and filter chips appear only for formats that have works on the shelf. While only one format exists, both are hidden, because an empty filter bar reads as a platform scaffold. The cover's band label still carries the format.
 
 **FORM.**
 - Position 1 of 1: the user picked IMPECCABLE'S PICK (the colour-band paperback imprint) on the decision page.

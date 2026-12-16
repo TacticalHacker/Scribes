@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T12:39:37.470Z",
+        "reason": "Claude: source-only scan can't see .library { padding-block: 56px 96px } in scribes.css; rendered detect at 1440x900 and 390x844 reports no cramped-padding"
+      }
+    ]
+  }
+}
