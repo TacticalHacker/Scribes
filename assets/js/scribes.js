@@ -113,9 +113,9 @@
 
   Scribes.statusLabel = function (work) {
     if (work.format === 'post') return work.published ? Scribes.formatDate(work.published) : '';
-    const base = work.status === 'complete' ? 'Complete' : 'Ongoing';
-    if (work.format === 'manga' && Scribes.stats(work).drawn === 0) return base + ', storyboard';
-    return base;
+    if (work.status === 'complete') return 'Complete';
+    if (work.format === 'manga' && Scribes.stats(work).drawn === 0) return 'Storyboard';
+    return 'Ongoing';
   };
 
   // The ticket: the same facts, in the same order, everywhere a work appears.
@@ -147,9 +147,19 @@
   Scribes.el = el;
 
   Scribes.ticketNode = function (work, className) {
+    // Two fixed lines, so no separator is ever stranded by a wrap:
+    // format · writer / length · status
     const p = el('p', 'ticket' + (className ? ' ' + className : ''));
-    Scribes.ticket(work).forEach(function (fact) {
-      p.appendChild(el('span', 'ticket__fact', fact));
+    const facts = Scribes.ticket(work);
+    const who = [facts[0]].concat(work.writer ? [work.writer] : []);
+    const rest = facts.slice(who.length);
+    [who, rest].forEach(function (group, gi) {
+      if (!group.length) return;
+      const line = el('span', 'ticket__line');
+      group.forEach(function (fact, i) {
+        line.appendChild(el('span', 'ticket__fact' + (gi === 0 && i === 0 ? ' ticket__format' : ''), fact));
+      });
+      p.appendChild(line);
     });
     return p;
   };
