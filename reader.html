@@ -3,20 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scribes · Reader</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Comic+Neue:wght@400;700&family=Bangers&display=swap">
+  <title>Scribes</title>
+  <meta name="theme-color" content="#1b1917">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/scribes.css">
 </head>
 <body>
-  <nav class="topbar" aria-label="Reader">
-    <a class="topbar__home" href="index.html" title="Back to the shelf">Scribes</a>
-    <span class="topbar__title" id="bar-title"></span>
-    <span class="topbar__count" id="bar-count" aria-live="polite"></span>
-    <button class="btn" id="notes-toggle" type="button" aria-pressed="false" title="Show shot notes and speaker names (N)">Notes</button>
-    <a class="btn" href="#cast" id="cast-link" hidden>Cast</a>
-  </nav>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="imprint__home" href="index.html" aria-label="Scribes, back to the library">
+        <svg class="roundel" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#f2ece2"/><circle cx="32" cy="32" r="25" fill="none" stroke="#1b1917" stroke-width="3"/><text x="32" y="45" text-anchor="middle" font-family="Josefin Sans, Futura, sans-serif" font-weight="700" font-size="32" fill="#1b1917">S</text></svg>
+        <span class="imprint__name">Scribes</span>
+      </a>
+      <span class="topbar__title" id="bar-title"></span>
+      <span class="topbar__spacer"></span>
+      <span class="topbar__count" id="bar-count"></span>
+      <button class="btn" id="notes-toggle" type="button" aria-pressed="false" hidden
+        title="Show the artist's brief: panel numbers, speakers and design notes (N)">Notes</button>
+    </div>
+  </header>
 
   <main class="reader" id="reader"></main>
 
@@ -26,98 +34,168 @@
       const el = Scribes.el;
       const reader = document.getElementById('reader');
       const params = new URLSearchParams(location.search);
-
-      /* Notes toggle: shot descriptions + speaker tags, remembered between visits. */
       const toggle = document.getElementById('notes-toggle');
+      const count = document.getElementById('bar-count');
+
+      function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+      function recall(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+      /* ---------- Notes: the artist's brief, off by default ---------- */
       function setNotes(on) {
         document.body.classList.toggle('show-notes', on);
         toggle.setAttribute('aria-pressed', String(on));
-        try { localStorage.setItem('scribes.notes', on ? '1' : '0'); } catch (e) {}
+        store('scribes.notes', on ? '1' : '0');
       }
       toggle.addEventListener('click', function () {
         setNotes(!document.body.classList.contains('show-notes'));
       });
-      try { setNotes(localStorage.getItem('scribes.notes') === '1'); } catch (e) {}
 
-      function fail(message) {
-        const box = el('div', 'story-head');
-        box.appendChild(el('p', 'load-error', message));
-        const back = el('a', 'btn', '← Back to the shelf');
-        back.href = 'index.html';
-        box.appendChild(back);
+      function libraryLink(label) {
+        const a = el('a', 'btn', label || 'Back to the library');
+        a.href = 'index.html';
+        return a;
+      }
+
+      function shareButton(work) {
+        if (!navigator.clipboard && !navigator.share) return null;
+        const b = el('button', 'btn', 'Copy link');
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          const url = location.href.split('#')[0];
+          if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+            navigator.share({ title: work.title, url: url }).catch(function () {});
+            return;
+          }
+          navigator.clipboard.writeText(url).then(function () {
+            b.textContent = 'Link copied';
+            setTimeout(function () { b.textContent = 'Copy link'; }, 2000);
+          });
+        });
+        return b;
+      }
+
+      function endHeading(end, work, fallbackText) {
+        if (work.status === 'complete') {
+          end.appendChild(el('h2', 'end-card__title', 'The end'));
+          return;
+        }
+        end.appendChild(el('h2', 'end-card__title', 'To be continued'));
+        if (work.next && work.next.title) end.appendChild(el('p', 'end-card__next', 'Next: ' + work.next.title));
+        const text = (work.next && work.next.text) || fallbackText;
+        if (text) end.appendChild(el('p', 'end-card__text', text));
+      }
+
+      function fail(err) {
+        document.title = 'Not found · Scribes';
+        const box = el('div', 'wrap');
+        const notice = el('div', 'notice');
+        notice.appendChild(el('p', null, err.forReaders ? err.message : "We couldn't open that work."));
+        notice.appendChild(el('p', null, 'The link may be mistyped, or the work may have moved.'));
+        notice.appendChild(libraryLink('Browse the library'));
+        box.appendChild(notice);
         reader.appendChild(box);
       }
 
-      function render(story) {
-        document.title = story.title + ' · Scribes';
-        document.getElementById('bar-title').textContent = story.title;
-        if (story.palette && story.palette[1]) document.documentElement.style.setProperty('--accent', story.palette[1]);
+      /* ---------- shared head ---------- */
+      function renderHead(work, extra) {
+        document.title = work.title + ' · Scribes';
+        document.getElementById('bar-title').textContent = work.title;
+        document.body.dataset.format = work.format;
 
-        const head = el('header', 'story-head');
-        if (story.kicker) head.appendChild(el('p', 'story-head__kicker', story.kicker));
-        head.appendChild(el('h1', 'story-head__title', story.title));
-        if (story.blurb) head.appendChild(el('p', 'story-head__blurb', story.blurb));
-        const s = Scribes.stats(story);
-        const meta = el('div', 'story-head__meta');
-        meta.appendChild(el('span', 'chip chip--' + (story.status || 'draft'), Scribes.statusLabel(story.status)));
-        meta.appendChild(el('span', null, s.pages + (s.pages === 1 ? ' page' : ' pages') + ' · ' + s.drawn + '/' + s.panels + ' panels drawn'));
-        if (story.direction === 'rtl') meta.appendChild(el('span', 'story-head__dir', 'Reads right to left'));
-        head.appendChild(meta);
+        const head = el('header', (work.format === 'manga' ? 'wrap' : 'prose-wrap') + ' work-head');
+        head.appendChild(Scribes.cover(work, { headingTag: 'p' }));
+        head.firstChild.setAttribute('aria-hidden', 'true');
+        const text = el('div');
+        text.appendChild(el('h1', 'work-head__title', work.title));
+        text.appendChild(Scribes.ticketNode(work));
+        if (work.blurb) text.appendChild(el('p', 'work-head__blurb', work.blurb));
+        if (extra) extra(text);
+        head.appendChild(text);
         reader.appendChild(head);
-
-        Scribes.renderPages(story, reader);
-
-        if (story.next) {
-          const next = el('aside', 'next-card');
-          next.appendChild(el('h2', null, story.next.title));
-          if (story.next.text) next.appendChild(el('p', null, story.next.text));
-          reader.appendChild(next);
-        }
-
-        Scribes.renderCast(story, reader);
-        if (document.getElementById('cast')) document.getElementById('cast-link').hidden = false;
-
-        const hint = el('p', 'hint');
-        hint.innerHTML = '<kbd>J</kbd>/<kbd>K</kbd> or <kbd>←</kbd>/<kbd>→</kbd> to turn pages · <kbd>N</kbd> for notes';
-        reader.appendChild(hint);
-
-        wirePaging(story);
-        if (location.hash) {
-          const target = document.getElementById(location.hash.slice(1));
-          if (target) target.scrollIntoView();
-        }
+        return text;
       }
 
-      /* Page counter + keyboard paging. */
-      function wirePaging(story) {
+      /* ---------- manga ---------- */
+      function renderManga(work) {
+        toggle.hidden = false;
+        setNotes(recall('scribes.notes') === '1');
+        const s = Scribes.stats(work);
+        const saved = parseInt(recall('scribes.page.' + work.slug), 10);
+
+        renderHead(work, function (text) {
+          if (s.drawn < s.panels) {
+            text.appendChild(el('p', 'work-head__aside', s.drawn === 0
+              ? 'Storyboard preview: the art is still being drawn, so each panel describes what it will show.'
+              : 'Some panels are still being drawn; those describe what they will show.'));
+          }
+          const actions = el('div', 'work-head__actions');
+          if (!location.hash && saved > 1 && saved <= s.pages) {
+            const resume = el('a', 'read-btn', 'Continue from page ' + saved);
+            resume.href = '#page-' + saved;
+            actions.appendChild(resume);
+          }
+          if (actions.childNodes.length) text.appendChild(actions);
+          const keys = el('p', 'keys');
+          keys.innerHTML = 'Keys: <kbd>J</kbd> <kbd>K</kbd> or <kbd>←</kbd> <kbd>→</kbd> turn pages · <kbd>N</kbd> notes';
+          text.appendChild(keys);
+        });
+
+        const manga = el('div', 'wrap manga');
+        Scribes.renderPages(work, manga);
+        reader.appendChild(manga);
+
+        const end = el('aside', 'end-card');
+        end.dataset.format = work.format;
+        endHeading(end, work, 'The next part is on its way.');
+        const actions = el('div', 'end-card__actions');
+        actions.appendChild(libraryLink());
+        const share = shareButton(work);
+        if (share) actions.appendChild(share);
+        end.appendChild(actions);
+        reader.appendChild(end);
+
+        const castWrap = el('div', 'wrap');
+        Scribes.renderCast(work, castWrap);
+        if (castWrap.childNodes.length) reader.appendChild(castWrap);
+
+        wireMangaPaging(work);
+      }
+
+      function wireMangaPaging(work) {
         const sheets = Array.from(document.querySelectorAll('.sheet'));
-        const count = document.getElementById('bar-count');
         if (!sheets.length) return;
-        let current = 0;
+        let current = -1;
 
         function update() {
           const mid = window.innerHeight * 0.4;
           let idx = 0;
-          sheets.forEach(function (sh, i) {
-            if (sh.getBoundingClientRect().top <= mid) idx = i;
-          });
+          sheets.forEach(function (sh, i) { if (sh.getBoundingClientRect().top <= mid) idx = i; });
+          if (idx === current) return;
           current = idx;
-          count.textContent = (idx + 1) + ' / ' + sheets.length;
+          count.textContent = 'Page ' + (idx + 1) + ' of ' + sheets.length;
+          if (window.scrollY > 200) {
+            store('scribes.page.' + work.slug, String(idx + 1));
+            try { history.replaceState(null, '', '#page-' + (idx + 1)); } catch (e) {}
+          }
         }
-        window.addEventListener('scroll', update, { passive: true });
+        let ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () { ticking = false; update(); });
+        }, { passive: true });
         window.addEventListener('resize', update);
         update();
 
         function go(delta) {
           const next = Math.max(0, Math.min(sheets.length - 1, current + delta));
-          const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
           sheets[next].scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
         }
-
-        const rtl = story.direction === 'rtl';
+        const rtl = work.direction === 'rtl';
         document.addEventListener('keydown', function (e) {
           if (e.metaKey || e.ctrlKey || e.altKey) return;
-          if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+          if (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName) && e.key !== 'n' && e.key !== 'N') return;
           const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
           if (k === 'n') { toggle.click(); return; }
           if (k === 'j') { e.preventDefault(); go(1); }
@@ -127,18 +205,116 @@
         });
       }
 
-      const slug = params.get('story');
-      const pick = slug
-        ? Promise.resolve(slug)
-        : Scribes.loadCatalog().then(function (slugs) { return slugs[0]; });
+      /* ---------- prose: stories, novels, posts ---------- */
+      function renderProse(work) {
+        const chapters = work.chapters;
+        const multi = chapters.length > 1;
+        let ch = parseInt(params.get('ch'), 10);
+        if (!(ch >= 1 && ch <= chapters.length)) ch = 1;
+        const chapter = chapters[ch - 1] || { title: '', text: '' };
+        const base = 'reader.html?work=' + encodeURIComponent(work.slug);
+        const saved = parseInt(recall('scribes.chapter.' + work.slug), 10);
+        const arrivedFresh = !params.get('ch');
+        if (multi && !(arrivedFresh && saved > 1)) store('scribes.chapter.' + work.slug, String(ch));
+
+        renderHead(work, function (text) {
+          if (work.format === 'post' && work.published) {
+            text.appendChild(el('p', 'work-head__aside', 'Posted ' + Scribes.formatDate(work.published)));
+          }
+          if (multi && arrivedFresh && saved > 1 && saved <= chapters.length) {
+            const actions = el('div', 'work-head__actions');
+            const resume = el('a', 'read-btn', 'Continue from chapter ' + saved);
+            resume.href = base + '&ch=' + saved;
+            actions.appendChild(resume);
+            text.appendChild(actions);
+          }
+        });
+
+        const body = el('article', 'prose-wrap');
+        body.dataset.format = work.format;
+
+        if (multi) {
+          const toc = el('details', 'toc');
+          toc.appendChild(el('summary', null, 'Contents · chapter ' + ch + ' of ' + chapters.length));
+          const ol = el('ol');
+          chapters.forEach(function (c, i) {
+            const li = el('li');
+            if (i + 1 === ch) li.setAttribute('aria-current', 'true');
+            const a = el('a', null, c.title || 'Chapter ' + (i + 1));
+            a.href = base + '&ch=' + (i + 1);
+            li.appendChild(a);
+            ol.appendChild(li);
+          });
+          toc.appendChild(ol);
+          body.appendChild(toc);
+          count.textContent = 'Chapter ' + ch + ' of ' + chapters.length;
+        }
+
+        const section = el('section', 'chapter');
+        if (multi || chapter.title) {
+          const h = el('h2', 'chapter__title');
+          if (multi) h.appendChild(el('span', 'chapter__num', 'Chapter ' + ch));
+          if (chapter.title) h.appendChild(document.createTextNode(chapter.title));
+          section.appendChild(h);
+        }
+        const prose = el('div', 'prose');
+        Scribes.renderMarkdown(chapter.text, prose);
+        section.appendChild(prose);
+        body.appendChild(section);
+
+        if (multi) {
+          const nav = el('nav', 'chapter-nav');
+          nav.setAttribute('aria-label', 'Chapters');
+          if (ch > 1) {
+            const prev = el('a', 'prev');
+            prev.href = base + '&ch=' + (ch - 1);
+            prev.appendChild(el('small', null, 'Previous'));
+            prev.appendChild(el('span', null, chapters[ch - 2].title || 'Chapter ' + (ch - 1)));
+            nav.appendChild(prev);
+          }
+          if (ch < chapters.length) {
+            const next = el('a', 'next');
+            next.href = base + '&ch=' + (ch + 1);
+            next.appendChild(el('small', null, 'Next chapter'));
+            next.appendChild(el('span', null, chapters[ch].title || 'Chapter ' + (ch + 1)));
+            nav.appendChild(next);
+          }
+          body.appendChild(nav);
+        }
+        reader.appendChild(body);
+
+        if (!multi || ch === chapters.length) {
+          const end = el('aside', 'end-card');
+          end.dataset.format = work.format;
+          if (work.format === 'post') end.appendChild(el('h2', 'end-card__title', 'Thanks for reading'));
+          else endHeading(end, work, '');
+          const actions = el('div', 'end-card__actions');
+          actions.appendChild(libraryLink());
+          const share = shareButton(work);
+          if (share) actions.appendChild(share);
+          end.appendChild(actions);
+          reader.appendChild(end);
+        }
+      }
+
+      /* ---------- boot ---------- */
+      const slug = params.get('work') || params.get('story');
+      const pick = slug ? Promise.resolve(slug) : Scribes.loadCatalog().then(function (s) { return s[0]; });
 
       pick
         .then(function (s) {
-          if (!s) throw new Error('No stories yet. Add one to stories/catalog.js.');
-          return Scribes.loadStory(s);
+          if (!s) { const e = new Error('There is nothing in the library yet.'); e.forReaders = true; throw e; }
+          return Scribes.loadWork(s);
         })
-        .then(render)
-        .catch(function (err) { fail(err.message); });
+        .then(function (work) {
+          if (work.format === 'manga') renderManga(work);
+          else renderProse(work);
+          if (location.hash) {
+            const target = document.getElementById(location.hash.slice(1));
+            if (target) target.scrollIntoView();
+          }
+        })
+        .catch(fail);
     })();
   </script>
 </body>

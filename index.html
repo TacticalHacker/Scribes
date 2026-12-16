@@ -4,88 +4,158 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scribes</title>
-  <meta name="description" content="Short BL manga, panel by panel.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Comic+Neue:wght@400;700&family=Bangers&display=swap">
+  <meta name="description" content="Manga, stories, novels and posts from the writers of Scribes.">
+  <meta name="theme-color" content="#1b1917">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/scribes.css">
 </head>
 <body>
-  <header class="shelf-head">
-    <h1 class="wordmark">Scribes<em>.</em></h1>
-    <p class="tagline">Short BL manga, panel by panel. New stories land on this shelf as they're drawn.</p>
+  <header class="imprint">
+    <div class="wrap imprint__inner">
+      <a class="imprint__home" href="index.html" aria-label="Scribes, library home">
+        <svg class="roundel" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#f2ece2"/><circle cx="32" cy="32" r="25" fill="none" stroke="#1b1917" stroke-width="3"/><text x="32" y="45" text-anchor="middle" font-family="Josefin Sans, Futura, sans-serif" font-weight="700" font-size="32" fill="#1b1917">S</text></svg>
+        <span class="imprint__name">Scribes</span>
+      </a>
+      <nav aria-label="Formats">
+        <ul class="formats" id="format-links">
+          <li><a href="index.html?format=manga#library" data-format="manga">Manga</a></li>
+          <li><a href="index.html?format=story#library" data-format="story">Stories</a></li>
+          <li><a href="index.html?format=novel#library" data-format="novel">Novels</a></li>
+          <li><a href="index.html?format=post#library" data-format="post">Posts</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <div id="errors"></div>
-    <p class="shelf-label">The shelf</p>
-    <div class="shelf" id="shelf"></div>
+    <div class="wrap" id="notice-slot"></div>
+    <section class="wrap feature" id="feature" aria-label="Newest work" hidden></section>
+
+    <section class="library" id="library" aria-labelledby="library-title">
+      <div class="wrap">
+        <div class="library__head">
+          <h2 class="library__title" id="library-title">The library</h2>
+          <div class="filters" role="group" aria-label="Show format" id="filters">
+            <button class="filter" type="button" aria-pressed="true" data-filter="all">All</button>
+            <button class="filter" type="button" aria-pressed="false" data-filter="manga" data-format="manga">Manga</button>
+            <button class="filter" type="button" aria-pressed="false" data-filter="story" data-format="story">Stories</button>
+            <button class="filter" type="button" aria-pressed="false" data-filter="novel" data-format="novel">Novels</button>
+            <button class="filter" type="button" aria-pressed="false" data-filter="post" data-format="post">Posts</button>
+          </div>
+        </div>
+        <ul class="shelf" id="shelf"><li class="shelf-empty">Opening the library…</li></ul>
+        <p class="shelf-empty" id="shelf-empty" hidden></p>
+      </div>
+    </section>
   </main>
 
-  <footer class="workshop">
-    Workshop: <a href="reader.html?story=_template">panel kit</a> shows every panel, bubble and SFX option the skeleton supports.
+  <footer class="colophon">
+    <div class="wrap colophon__inner">
+      <p>Scribes is a small writers' collective.</p>
+      <p class="colophon__kits">For writers: <a href="reader.html?work=_kit-manga">manga kit</a> · <a href="reader.html?work=_kit-prose">prose kit</a> · <a href="reader.html?work=_kit-post">post kit</a></p>
+    </div>
   </footer>
 
   <script src="assets/js/scribes.js"></script>
-  <script src="stories/catalog.js"></script>
   <script>
     (function () {
       const el = Scribes.el;
       const shelf = document.getElementById('shelf');
-      const errors = document.getElementById('errors');
+      const emptyLine = document.getElementById('shelf-empty');
+      const feature = document.getElementById('feature');
+      const ARROW = '<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+      let all = [];
 
-      function card(story) {
-        const a = el('a', 'card');
-        a.href = 'reader.html?story=' + encodeURIComponent(story.slug);
+      function readHref(w) { return 'reader.html?work=' + encodeURIComponent(w.slug); }
 
-        const cover = el('div', 'cover');
-        if (story.cover) {
-          const img = el('img');
-          img.src = 'stories/' + story.slug + '/' + story.cover;
-          img.alt = '';
-          cover.appendChild(img);
+      function renderFeature(w) {
+        feature.dataset.format = w.format;
+        feature.textContent = '';
+        const link = el('a');
+        link.href = readHref(w);
+        link.tabIndex = -1;
+        link.setAttribute('aria-hidden', 'true');
+        link.appendChild(Scribes.cover(w, { headingTag: 'p' }));
+        feature.appendChild(link);
+
+        const text = el('div', 'feature__text');
+        const h = el('h1', 'feature__title');
+        const a = el('a', null, w.title);
+        a.href = readHref(w);
+        h.appendChild(a);
+        text.appendChild(h);
+        text.appendChild(Scribes.ticketNode(w));
+        if (w.blurb) text.appendChild(el('p', 'feature__blurb', w.blurb));
+        const actions = el('div', 'feature__actions');
+        const read = el('a', 'read-btn');
+        read.href = readHref(w);
+        read.innerHTML = '<span>Read</span>' + ARROW;
+        read.setAttribute('aria-label', 'Read ' + w.title);
+        actions.appendChild(read);
+        if (w.published) actions.appendChild(el('span', 'feature__date', 'Added ' + Scribes.formatDate(w.published)));
+        text.appendChild(actions);
+        feature.appendChild(text);
+        feature.hidden = false;
+      }
+
+      function renderShelf(filter) {
+        shelf.textContent = '';
+        const list = all.filter(function (w) { return filter === 'all' || w.format === filter; });
+        list.forEach(function (w) {
+          const li = el('li', 'shelf__item');
+          li.dataset.format = w.format;
+          const a = el('a');
+          a.href = readHref(w);
+          a.appendChild(Scribes.cover(w, { headingTag: 'h3' }));
+          a.appendChild(Scribes.ticketNode(w));
+          li.appendChild(a);
+          shelf.appendChild(li);
+        });
+        if (list.length) {
+          emptyLine.hidden = true;
         } else {
-          cover.classList.add('cover--generated');
-          const pal = story.palette || [];
-          if (pal[0]) cover.style.setProperty('--c1', pal[0]);
-          if (pal[1]) cover.style.setProperty('--c2', pal[1]);
-          if (story.kicker) cover.appendChild(el('span', 'cover__kicker', story.kicker));
-          cover.appendChild(el('p', 'cover__title', story.title));
+          emptyLine.textContent = 'No ' + Scribes.FORMATS[filter].plural.toLowerCase() + ' on the shelf yet. They are on their way.';
+          emptyLine.hidden = false;
         }
-        a.appendChild(cover);
-
-        a.appendChild(el('h2', 'card__title', story.title));
-        if (story.blurb) a.appendChild(el('p', 'card__blurb', story.blurb));
-
-        const s = Scribes.stats(story);
-        const meta = el('div', 'card__meta');
-        meta.appendChild(el('span', 'chip chip--' + (story.status || 'draft'), Scribes.statusLabel(story.status)));
-        meta.appendChild(el('span', null, s.pages + (s.pages === 1 ? ' page' : ' pages') + ' · ' + s.drawn + '/' + s.panels + ' panels drawn'));
-        a.appendChild(meta);
-        return a;
+        document.querySelectorAll('#filters .filter').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+        });
+        document.querySelectorAll('#format-links a').forEach(function (a) {
+          if (a.dataset.format === filter) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
       }
 
-      function soonCard() {
-        const d = el('div', 'card card--soon');
-        const cover = el('div', 'cover');
-        cover.appendChild(el('p', 'cover__title', 'More to come'));
-        d.appendChild(cover);
-        return d;
+      function setFilter(filter, push) {
+        if (filter !== 'all' && !Scribes.FORMATS[filter]) filter = 'all';
+        renderShelf(filter);
+        if (push) {
+          const url = filter === 'all' ? 'index.html' : 'index.html?format=' + filter;
+          try { history.replaceState(null, '', url + '#library'); } catch (e) {}
+        }
       }
+
+      document.getElementById('filters').addEventListener('click', function (e) {
+        const b = e.target.closest('.filter');
+        if (b) setFilter(b.dataset.filter, true);
+      });
 
       Scribes.loadCatalog()
-        .then(function (slugs) {
-          return Promise.allSettled(slugs.map(Scribes.loadStory));
-        })
+        .then(function (slugs) { return Promise.allSettled(slugs.map(Scribes.loadWork)); })
         .then(function (results) {
-          results.forEach(function (r) {
-            if (r.status === 'fulfilled') shelf.appendChild(card(r.value));
-            else errors.appendChild(el('p', 'load-error', r.reason.message));
-          });
-          shelf.appendChild(soonCard());
+          all = Scribes.byNewest(results.filter(function (r) { return r.status === 'fulfilled'; }).map(function (r) { return r.value; }));
+          if (all.length) renderFeature(all[0]);
+          const params = new URLSearchParams(location.search);
+          setFilter(params.get('format') || 'all', false);
         })
         .catch(function (err) {
-          errors.appendChild(el('p', 'load-error', err.message));
+          shelf.textContent = '';
+          const box = el('div', 'notice');
+          box.appendChild(el('p', null, err.forReaders ? err.message : 'The library could not be opened.'));
+          box.appendChild(el('p', null, 'Try reloading the page.'));
+          document.getElementById('notice-slot').appendChild(box);
         });
     })();
   </script>

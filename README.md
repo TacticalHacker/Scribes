@@ -1,6 +1,8 @@
 # Scribes
 
-Short BL manga, panel by panel. A static site with no build step: a shelf of stories (`index.html`) and a page-by-page reader (`reader.html`).
+A small writers' collective's library. Scribes publishes manga, short stories, novels and blog posts, each with a reader built for its format.
+
+It's a static site with no build step. Fonts are self-hosted, so it also works offline.
 
 ## Viewing
 
@@ -8,87 +10,94 @@ Double-click `index.html`. It works straight from disk.
 
 Or serve it with `python3 -m http.server 8000` from this folder, then open <http://localhost:8000>.
 
-Fonts come from Google Fonts. Offline, the page falls back to system fonts.
+Hosting is GitHub Pages: push the repo and enable Pages on the main branch. Nothing needs building.
 
-## Layout
+## How it's organised
 
 ```
-index.html                 the shelf
-reader.html                the reader (reader.html?story=<slug>)
-assets/css/scribes.css     all styles: shelf, reader, panels, bubbles, SFX
-assets/js/scribes.js       the renderer (data → pages)
-stories/catalog.js         which stories appear on the shelf, in order
-stories/<slug>/story.js    one story's pages, panels and dialogue
-stories/<slug>/script.md   the written script it's adapted from
-stories/<slug>/art/        panel art
-stories/_template/         the panel kit: copy this to start a story
+index.html                the library (newest work leads; filter by format)
+reader.html               the reader: reader.html?work=<slug>  (novels: &ch=<n>)
+assets/css/scribes.css    all styles
+assets/css/fonts.css      self-hosted font faces (assets/fonts/)
+assets/js/scribes.js      shared code: loading, covers, tickets, manga + prose renderers
+works/catalog.js          which works appear in the library
+works/<slug>/work.js      one work: its facts and its content
+works/<slug>/art/         manga panel art
+works/_kit-manga|_kit-prose|_kit-post/   copy-and-edit starting points
 ```
 
-## Adding a story
+## Formats and the band law
 
-1. Copy `stories/_template/` to `stories/<slug>/`, using lowercase letters and dashes.
-2. In the new `story.js`, set `slug` to the folder name.
-3. Add `'<slug>'` to `stories/catalog.js`.
+Every work is a paperback in the library, and its band colour tells readers the format:
 
-## Adding art
+| Format | `format` | Band |
+| --- | --- | --- |
+| Manga | `manga` | cerise |
+| Short story | `story` | orange |
+| Novel | `novel` | green |
+| Blog post | `post` | blue |
 
-Drop images into `stories/<slug>/art/`, then add `art: 'art/<file>'` to the panel.
+## Adding a work
 
-Don't letter the art. Dialogue, captions and SFX stay as live text on top of the image, so you can edit the words without redrawing anything. Use `focus: '50% 30%'` to pick which part of the image survives cropping.
+1. Copy the matching kit (`works/_kit-manga`, `_kit-prose` or `_kit-post`) to `works/<slug>/`, using lowercase letters and dashes.
+2. In `work.js`, set `slug` to the folder name and fill in:
+   - `title`
+   - `writer`
+   - `published` (`YYYY-MM-DD`)
+   - `blurb`
+   - `status` (`ongoing` or `complete`)
+   - optionally `palette`: the work's two colours, which show in the cover roundel
+3. Add `'<slug>'` to `works/catalog.js`.
 
-## Story fields
+The newest work by `published` date leads the library page.
 
-| Field | Meaning |
+### Prose: stories, novels, posts
+
+Write the text as Markdown inside `String.raw` backticks. A novel has several `chapters`, a story usually one, and a post has a single `body`.
+
+| Markdown | Result |
 | --- | --- |
-| `slug` | Folder name. Required. |
-| `title`, `kicker`, `blurb` | Shown on the shelf card and the reader header. |
-| `status` | `draft`, `in-progress` or `complete`. |
-| `direction` | `ltr` (default) or `rtl`. `rtl` flips panel order and arrow keys. |
-| `palette` | `[c1, c2]`: cover colours. `c2` is also the reader accent. |
-| `cover` | An optional cover image, relative to the story folder. Otherwise a cover is generated. |
-| `pages` | See below. |
-| `next` | An optional end card: `{ title, text }`. |
-| `characters` | Cast cards: `{ name, role, summary, look, acting, swatches: [{ name, hex }] }`. |
-| `notes` | Free notes: `{ title, text: [paragraphs] }`. |
+| blank line | new paragraph |
+| `*italic*` or `_italic_` | italics |
+| `**bold**` | bold |
+| `[text](url)` | link |
+| `# Heading` / `## Subheading` | headings |
+| `> quote` | quotation |
+| `- item` | list item |
+| `***` on its own line | scene break |
 
-### Page
+Don't use the backtick character inside the text.
 
-`{ title?, cols = 6, rows = 4, panels: [...] }`
+### Manga
 
-A page is a grid on a 1 : 1.414 sheet, the B5/A-series manga proportion. `title` prints above the page, which suits scene breaks.
+Each manga has `pages`, and each page has `panels`:
 
-### Panel
-
-| Field | Meaning |
+| Panel field | Meaning |
 | --- | --- |
-| `grid: [col, row, w, h]` | Exact placement in grid cells, 1-based. |
-| `w`, `h` | Alternative to `grid`: column and row spans in auto-flow order. |
-| `shot` | Note to the artist. It shows on empty panels, and on drawn panels under the **Notes** toggle. |
-| `art`, `alt`, `focus` | Image path, alt text, and crop focus. |
-| `frame` | `default`, `heavy` (thick border), `dark` (ink-black panel) or `none` (borderless). |
-| `bubbles` | See below. |
-| `sfx` | See below. |
+| `grid: [col, row, w, h]` | Placement on a 6×4 grid by default. Set `cols` and `rows` on the page to change it. |
+| `shot` | What the panel shows. Readers see it on storyboard panels; the artist sees it under Notes. |
+| `art`, `alt`, `focus` | The image, its description, and the crop focus. |
+| `frame` | `default`, `heavy`, `dark` or `none`. |
+| `bubbles` | `{ kind, who, text, at, tail, w }`. Kinds: `speech`, `thought`, `shout`, `whisper`, `narration`. |
+| `sfx` | `{ text, at, size, rotate, color, quiet }`. Set `quiet: true` for soft ambient sounds. |
 
-### Bubble
+Lettering stays live text over the art. Never bake words into images.
 
-`{ kind, text, who?, at, tail?, w?, rotate? }`
+On phones, panels stack one per row and keep their printed shape.
 
-- `kind`: `speech` (the default), `thought`, `shout`, `whisper` or `narration`.
-- `who`: the speaker's name. It's shown only under **Notes**, which helps when you're checking a draft.
-- `at`: a named spot or `[x, y]`.
-  - Named spots: `top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`.
-  - With `[x, y]`, each number runs from 0 to 100. 0 pins the bubble's left (or top) edge, 100 its right (or bottom) edge, and 50 centres it. Values beyond that range break the frame.
-- `tail`: `b`, `bl`, `br` (points down), `t`, `tl`, `tr` (points up) or `none`. By default the tail points down for bubbles in the top half and up for the bottom half.
-- `w`: width as a % of the panel. Use it in narrow panels.
-- `text`: use `\n` for a manual line break.
+`characters[].summary` is what readers see. These fields are the artist's brief and show only when the reader's **Notes** toggle is on:
+- `look`, `acting`, `swatches`, `role`
+- `artistNotes`
 
-### SFX
-
-`{ text, at, size = 6, rotate = -8, color? }`
-
-`size` is a percentage of the page width.
+Spoilers are fine there.
 
 ## Reader keys
 
-- `J`/`K` or `←`/`→`: turn pages. Reversed for `rtl` stories.
-- `N`: toggle notes.
+These work on manga pages:
+
+- `J`/`K` or `←`/`→`: turn pages. Reversed for `direction: 'rtl'`.
+- `N`: Notes.
+
+## Design
+
+The library uses a colour-band paperback imprint look. See DESIGN.md for the design system and PRODUCT.md for who the site is for.

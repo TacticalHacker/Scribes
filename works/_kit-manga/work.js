@@ -1,20 +1,22 @@
 /*
- * Panel kit: a copy-and-edit starting point for a new story.
+ * Manga kit: a copy-and-edit starting point for a new manga.
  *
- *   1. Copy this folder to stories/<your-slug>/  (lowercase, dashes)
+ *   1. Copy this folder to works/<your-slug>/  (lowercase, dashes)
  *   2. Change `slug` below to match the folder name
- *   3. Add '<your-slug>' to stories/catalog.js
+ *   3. Add '<your-slug>' to works/catalog.js
  *
- * View it at reader.html?story=_template
+ * View it at reader.html?work=_kit-manga
  */
-Scribes.story({
-  slug: '_template',                // must match the folder name
-  title: 'Panel kit',
-  kicker: 'Workshop',               // small line above the title
-  blurb: 'Every panel, bubble and SFX option the skeleton supports, on two pages.',
-  status: 'draft',                  // 'draft' | 'in-progress' | 'complete'
+Scribes.work({
+  slug: '_kit-manga',               // must match the folder name
+  format: 'manga',
+  title: 'Manga kit',
+  writer: 'Scribes',                // byline shown on the cover and ticket
+  published: '2026-12-16',          // YYYY-MM-DD; the newest work leads the library
+  blurb: 'Every panel, bubble and sound-effect option a Scribes manga can use, on two pages.',
+  status: 'ongoing',                // 'ongoing' | 'complete'
   direction: 'ltr',                 // 'ltr' (western) or 'rtl' (traditional manga)
-  palette: ['#2f5a45', '#b4532a'],  // cover colours; the second is also the reader accent
+  palette: ['#2f5a45', '#b4532a'],  // the work's own two colours (shown in the cover roundel)
   // cover: 'art/cover.jpg',        // optional; path is relative to this folder
 
   pages: [
@@ -60,9 +62,12 @@ Scribes.story({
         },
         {
           grid: [3, 4, 4, 1],
-          shot: 'Thought bubbles trail dots instead of a wedge.',
+          shot: 'Thought bubbles trail dots instead of a wedge. Loud SFX shout; quiet: true letters ambient sound softly.',
           bubbles: [{ kind: 'thought', who: 'A', text: 'A thought bubble.', at: [30, 0], tail: 'bl' }],
-          sfx: [{ text: 'thump\nthump', at: [92, 30], size: 4.5, rotate: 6, color: '#b4532a' }],
+          sfx: [
+            { text: 'thump\nthump', at: [92, 30], size: 4.5, rotate: 6, color: '#b4532a' },
+            { text: 'tick… tick…', at: [8, 62], size: 4, quiet: true }, // quiet: soft ambient lettering
+          ],
         },
       ],
     },
@@ -89,17 +94,19 @@ Scribes.story({
     },
   ],
 
-  next: { title: 'What comes next', text: 'Optional end card: a teaser or "to be continued".' },
+  next: { title: 'What comes next', text: 'Optional: the title and a line about the next part, shown on the "To be continued" card.' },
 
   characters: [
     {
       name: 'A',
       role: 'Lead',
-      summary: 'One line on who they are.',
+      summary: 'One spoiler-free line readers see.',
+      // Everything below is the artist's brief, shown only with Notes on.
       look: 'Height, hair, face, wardrobe.',
       acting: 'How they move and react.',
       swatches: [{ name: 'Jacket', hex: '#2f5a45' }, { name: 'Shirt', hex: '#efe6d2' }],
     },
   ],
-  notes: [{ title: 'Notes', text: ['Any free-form notes: setting, palette, references.'] }],
+  // Shown only with Notes on. Spoilers are fine here.
+  artistNotes: [{ title: 'Setting', text: ['Any free-form notes for the artist: setting, palette, references.'] }],
 });

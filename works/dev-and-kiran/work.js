@@ -1,17 +1,18 @@
 /*
- * Dev & Kiran: panel layout.
+ * Dev & Kiran: a manga by babua.
  * The source script is script.md in this folder. Dialogue here is taken from it word for word.
  * Art goes in art/ and is referenced as art: 'art/<file>' on a panel.
  *
- * Status: Scene 1 is a first-pass panel breakdown (placeholders, no art yet).
- * Scene 2 is written but not paneled.
+ * Scene 1 is storyboarded (no art yet). Scene 2 is written but not storyboarded.
  */
-Scribes.story({
+Scribes.work({
   slug: 'dev-and-kiran',
+  format: 'manga',
   title: 'Dev & Kiran',
-  kicker: 'A short BL manga',
+  writer: 'babua',
+  published: '2026-12-16',
   blurb: 'Closing time at the café. Kiran is tired of being managed; Dev has a plan for everything except Kiran.',
-  status: 'draft',
+  status: 'ongoing',
   direction: 'ltr',
   palette: ['#2f5a45', '#b4532a'], // bottle-green apron, rust overshirt
 
@@ -24,7 +25,7 @@ Scribes.story({
           grid: [1, 1, 6, 1],
           shot: 'Establishing. Rainy café after closing, warm light, chairs up on tables. Kiran alone at the counter, Dev behind it with a cloth.',
           bubbles: [{ kind: 'narration', text: 'Closing time.', at: 'top-left' }],
-          sfx: [{ text: 'tap tap tap', at: [96, 40], size: 4, rotate: -4, color: '#6b7f86' }],
+          sfx: [{ text: 'tap tap tap', at: [96, 40], size: 4, rotate: -4, quiet: true }],
         },
         {
           grid: [1, 2, 3, 1],
@@ -35,7 +36,7 @@ Scribes.story({
           shot: 'Kiran, chin low, tired eyes, not looking up.',
           bubbles: [
             { who: 'Kiran', text: 'I told my boss I can\'t keep working nights.', at: 'top-left', w: 74 },
-            { who: 'Kiran', text: 'He asked if I\'d tried going to bed earlier.', at: [100, 50], tail: 'b', w: 66 },
+            { who: 'Kiran', text: 'He asked if I\'d tried going to bed earlier.', at: [100, 40], tail: 'b', w: 66 },
           ],
         },
         {
@@ -53,7 +54,7 @@ Scribes.story({
           shot: 'Dev pulls up a stool on the customer side and sits. Level with Kiran now.',
           bubbles: [
             { who: 'Dev', text: 'Okay.', at: [8, 0], tail: 'bl' },
-            { who: 'Dev', text: 'What did you want him to say?', at: [34, 18], tail: 'bl', w: 30 },
+            { who: 'Dev', text: 'What did you want him to say?', at: [100, 30], tail: 'bl', w: 30 },
           ],
         },
       ],
@@ -84,7 +85,7 @@ Scribes.story({
           frame: 'none',
           shot: 'Quiet beat. Both sitting, the fridge humming behind them.',
           bubbles: [{ kind: 'narration', text: 'For a minute they just sat there.', at: 'top-left', w: 70 }],
-          sfx: [{ text: 'hmmmmm', at: [92, 80], size: 3.4, rotate: 0, color: '#8a8178' }],
+          sfx: [{ text: 'hmmmmm', at: [92, 42], size: 3.4, rotate: 0, quiet: true }],
         },
         {
           grid: [4, 3, 3, 1],
@@ -93,10 +94,10 @@ Scribes.story({
         },
         {
           grid: [1, 4, 6, 1],
-          shot: 'Kiran reaching for Dev\'s hand, taking it. Scene ends here.',
+          shot: 'Kiran reaching for Dev\'s hand, taking it.',
           bubbles: [
-            { who: 'Kiran', text: 'Good.', at: [60, 0], tail: 'br' },
-            { who: 'Kiran', text: 'Your advice would\'ve taken another three months.', at: [100, 20], tail: 'br', w: 30 },
+            { who: 'Kiran', text: 'Good.', at: [8, 0], tail: 'bl' },
+            { who: 'Kiran', text: 'Your advice would\'ve taken another three months.', at: [100, 30], tail: 'bl', w: 30 },
           ],
         },
       ],
@@ -105,14 +106,15 @@ Scribes.story({
 
   next: {
     title: 'Scene 2 · A little closer',
-    text: 'Written, not paneled yet.',
+    text: 'The next scene is on its way.',
   },
 
   characters: [
     {
       name: 'Dev',
       role: 'Uke',
-      summary: 'The café guy who has a plan for everything except Kiran. He offers to fix the problem, then puts down the cloth, pulls up a stool and listens.',
+      // look, acting, swatches and role are the artist's brief (Notes on).
+      summary: 'The café guy who has a plan for everything except Kiran.',
       look: 'Late twenties. Tall and broad-shouldered, neat black side part, long sharp face. Cream shirt with rolled sleeves, bottle-green apron with long ties.',
       acting: 'Keep his hands busy when he\'s nervous. When he asks to kiss Kiran, let him hold eye contact.',
       swatches: [
@@ -124,7 +126,7 @@ Scribes.story({
     {
       name: 'Kiran',
       role: 'Seme',
-      summary: 'Tired from working nights, still sharp enough to roast the playlist. He wants to be heard, not managed.',
+      summary: 'Tired from working nights, still sharp enough to roast the playlist.',
       look: 'Late twenties. Shorter and stockier than Dev, dark curls, wider jaw, heavier brows. Rust overshirt over a plum tee, dark jeans.',
       acting: 'One raised eyebrow when he teases. When he feels heard, his shoulders drop and the teacup goes still.',
       swatches: [
@@ -135,7 +137,8 @@ Scribes.story({
     },
   ],
 
-  notes: [
+  // Shown only with Notes on (the artist's brief). May contain spoilers.
+  artistNotes: [
     {
       title: 'Their dynamic',
       text: [

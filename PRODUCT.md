@@ -8,59 +8,77 @@ web
 
 ## Users
 
-Primary: public readers of short BL (boys' love) manga who open a shared link, usually on a phone, and read a story page by page. They came for the story and the two characters. The interface should get out of the way.
+**Primary: public readers.** They open a shared link, usually on a phone, to read one work: a manga, a short story, a chapter of a novel or a blog post. They came for the writing and the characters, so the interface should get out of the way. Some come back for the next chapter.
 
-Secondary: the author, who writes scripts and drafts panel breakdowns. A commissioned artist draws from those breakdowns, shot notes and character sheets.
+**Secondary: Scribes' writers.** Several writers publish here, each adding manga scripts, short stories, novels and blog posts.
+
+**Tertiary: commissioned artists.** They draw manga panels from the writers' panel breakdowns, shot notes and character sheets.
 
 ## Product Purpose
 
-Scribes is a home for a growing shelf of short BL manga stories. It exists so finished stories can be read in the browser and shared by link. Each story's lettering (dialogue, captions, SFX) stays editable text over the art. Success means a reader can finish a story without friction and is left wanting the next one.
+Scribes is a shared home for a small group of writers. It publishes their work in several formats:
+- manga (story → pages → panels),
+- prose (short stories, novels in chapters),
+- posts (blog posts).
+
+It exists so writing can be read comfortably in the browser and shared by link. Success means a reader finishes the piece without friction and wants the next one.
 
 ## Positioning
 
-The site is a single author's shelf, not a platform or a feed. It carries a few short, character-driven stories, each with its own palette and cast notes. Dialogue is live text over the artwork, so a script edit never needs a redraw. The same data drives both a draft view, with placeholder panels and shot notes, and the finished reading view.
+Scribes is a small writers' collective, not a platform or a feed. Each work can carry its own colour world inside one consistent library.
+
+For manga, the lettering (dialogue, captions, SFX) stays editable text over the art, so a script edit never needs a redraw. The same data drives both the draft (storyboard) view and the finished view.
 
 ## Operating Context
 
-- The author writes a script in Markdown (`stories/<slug>/script.md`).
-- The author breaks it into pages and panels in `stories/<slug>/story.js`. Each panel has a shot note for the artist.
-- A commissioned artist delivers panel images, which go into `stories/<slug>/art/`.
-- Readers browse the shelf (`index.html`) and read in the vertical page reader (`reader.html?story=<slug>`).
-- Some stories are published while still in draft, so readers may see placeholder panels.
+- **Manga.** The writer drafts a script (Markdown) and a panel breakdown (`works/<slug>/work.js`). An artist delivers images into `works/<slug>/art/`.
+- **Prose and posts.** The writer adds chapters or a post body as Markdown text inside `works/<slug>/work.js`.
+- **Readers.** They browse the library (`index.html`) and read in the reader (`reader.html?work=<slug>`), which switches layout by format.
+- **Drafts.** Works may be published while still in progress. A manga with no art yet shows storyboard panels.
 
 ## Capabilities and Constraints
 
-- Static HTML/CSS/JS with no build step. It must keep working when opened from disk (`file://`), so it uses no `fetch()` and no ES modules for story data.
-- Hosting will be GitHub Pages.
-- Stories are data: story → pages → panels → bubbles and SFX.
-  - Bubble kinds: speech, thought, shout, whisper, narration.
-  - Panel frames: default, heavy, dark, none.
-  - Reading direction: LTR or RTL.
-- Pages use a 1 : 1.414 sheet.
-- The reader offers keyboard paging (J/K, arrow keys), a Notes toggle (shot notes and speaker names) and a cast and notes section.
-- `stories/_template/` is the reference panel kit for starting new stories.
-- Undecided: whether draft stories with placeholder panels stay publicly listed.
+- **Stack.** Static HTML/CSS/JS with no build step. It must keep working when opened from disk (`file://`), so content loads through `<script>` files, not `fetch()` or ES modules.
+- **Hosting.** GitHub Pages.
+- **Manga reader.**
+  - A full printed sheet on desktop and in print.
+  - On phones, one panel per row.
+  - Keyboard paging, plus a Notes toggle that reveals the artist's brief (shot notes, speakers, character design notes).
+- **Prose reader.** Chapters with a comfortable reading measure.
+- **Library.** Lists works of every format, with writer bylines.
+- **Undecided.**
+  - Writer profile pages.
+  - Tags and series.
+  - RSS.
+  - Whether draft works stay publicly listed.
 
 ## Brand Commitments
 
 - The name is "Scribes".
-- Each story brings its own palette from its character sheet. Dev & Kiran uses bottle green (Dev's apron) against rust (Kiran's overshirt), in a warm, rainy café after closing.
-- Content is BL romance: tender, flirtatious, never explicit on this shelf so far.
+- The site must not read as a single-genre or BL-only site. BL manga is one work among many future formats and genres.
+- Each work may bring its own palette. Dev & Kiran uses bottle green against rust.
 
 ## Evidence on Hand
 
-- Story 1: Dev & Kiran. The script is in `stories/dev-and-kiran/script.md`. Scene 1 has a 12-panel draft breakdown; Scene 2 is written but not paneled.
-- There is no panel art yet. Every panel is a placeholder.
-- There are no reviews, reader counts or press. Don't invent any.
+- Work 1: **Dev & Kiran**, a manga in draft.
+  - Script: `works/dev-and-kiran/script.md`.
+  - Scene 1 has a 12-panel storyboard.
+  - There is no art yet.
+- No prose works, blog posts or other writers exist on the site yet. Don't fabricate any; templates in `works/_template*` are labelled workshop examples.
+- There are no reviews, reader counts or press.
 
 ## Product Principles
 
-1. The story leads. Chrome, tools and notes recede while someone is reading.
-2. Words stay editable. Lettering is never baked into art.
-3. Every story keeps its own colour world inside one consistent shelf.
-4. Shipping drafts is fine, as long as a draft reads honestly as a draft.
+1. The work leads. Chrome, tools and notes recede while someone reads.
+2. Format-neutral library, format-specific reading. Each format gets a reader built for it.
+3. Words stay editable. Lettering is never baked into art.
+4. Shipping drafts is fine, as long as a draft reads honestly as a draft, in reader language and without spoilers.
 5. No build step. Anyone can open it from disk or GitHub Pages.
 
 ## Accessibility & Inclusion
 
-Dialogue is real text, so it can be read by screen readers and translated. Every panel carries a description (`shot`, or `alt` once art exists). Reduced-motion preferences are respected.
+- Dialogue and prose are real text, readable by screen readers and translatable.
+- Speakers are announced.
+- Every panel carries a description.
+- Body text is at least 16px on phones.
+- Reduced-motion preferences are respected.
