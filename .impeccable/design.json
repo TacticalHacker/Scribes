@@ -339,9 +339,9 @@
       "name": "Ticket",
       "kind": "custom",
       "refersTo": "ticket",
-      "description": "Format · writer · length · status, always in that order; format first in cream behind a band dot.",
-      "html": "<p class=\"ds-ticket\" style=\"--band:#e0517f\"><span class=\"ds-ticket__fact\">Manga</span><span class=\"ds-ticket__fact\">Babua</span><span class=\"ds-ticket__fact\">2 pages</span><span class=\"ds-ticket__fact\">Ongoing, storyboard</span></p>",
-      "css": ".ds-ticket{display:flex;flex-wrap:wrap;gap:2px 10px;margin:0;padding:12px;background:#1b1917;font:600 15px/1.5 'Josefin Sans',Futura,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b3a796}.ds-ticket__fact{white-space:nowrap}.ds-ticket__fact+.ds-ticket__fact::before{content:'\\00b7';margin-right:10px;color:#9a8d7f}.ds-ticket__fact:first-child{color:#f2ece2}.ds-ticket__fact:first-child::before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--band,#e0517f)}"
+      "description": "Format · writer, then length · status, on two lines. Format first in cream behind a band dot. Counts keep their unit with a non-breaking space; a fact that wraps to the start of a line drops its middot because the line clips its left edge.",
+      "html": "<p class=\"ds-ticket\" style=\"--band:#e0517f\"><span class=\"ds-ticket__line\"><span class=\"ds-ticket__fact ds-ticket__format\">Manga</span><span class=\"ds-ticket__fact\">Babua</span></span><span class=\"ds-ticket__line\"><span class=\"ds-ticket__fact\">2&nbsp;pages</span><span class=\"ds-ticket__fact\">Storyboard</span></span></p>",
+      "css": ".ds-ticket{margin:0;padding:12px;background:#1b1917;font:600 15px/1.5 'Josefin Sans',Futura,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b3a796}.ds-ticket__line{display:flex;flex-wrap:wrap;column-gap:1.4em;overflow:hidden}.ds-ticket__fact:not(.ds-ticket__format){margin-left:-1.4em}.ds-ticket__fact:not(.ds-ticket__format)::before{content:'\\00b7';display:inline-block;width:1.4em;text-align:center;letter-spacing:0;color:#9a8d7f}.ds-ticket__format{color:#f2ece2}.ds-ticket__format::before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--band,#e0517f);vertical-align:.05em}"
     },
     {
       "name": "Read Button",
