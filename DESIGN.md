@@ -263,7 +263,7 @@ Each band is applied through one variable (`--band`) that `[data-format]` sets o
 - Container: `min(1200px, 100% - 48px)`, `100% - 32px` under 600px.
 - Library feature: a 5fr / 7fr grid, cover left (max 440px), text right, vertical padding clamp(40px, 7vw, 88px). Single column under 860px. Under 600px the cover takes 40% beside the title and ticket, with blurb and Read full-width below, so Read is in the first phone screen.
 - Shelf: `repeat(auto-fill, minmax(176px, 1fr))`, gaps 48px by 32px, `align-items: end` so every cover sits on one baseline; two columns on phones.
-- Reader: work head is a 168px cover beside the text (96px on phones); sections are 64px apart (44px on phones).
+- Reader: work head is a 168px cover beside the text. Phones drop the cover (and "reads left to right") so the story starts in the first screen; sections are 64px apart (44px on phones, 28px from the head to the first page).
 - Manga sheet: `min(780px, 100%)`, A-series ratio (1 / 1.414), a panel grid of `--cols` by `--rows` with row-dense flow, gutters 2.4cqw by 1.9cqw. Right-to-left reading is supported per page.
 - Prose column: `min(68ch, 100% - 40px)`.
 - Breakpoints: 860px (stack the feature, scroll the format links), 600px (phone layout, one panel per row).
@@ -309,13 +309,14 @@ Outline buttons: transparent, 1px strong hairline, Josefin 600 14px capitals, 44
 The library bar is 84px: roundel, "SCRIBES" in imprint caps, format links on the right with band dots. The reader topbar is sticky, 64px, on 94% stock with a hairline, holding the roundel, a muted ellipsised title, a tabular page count and the Notes toggle.
 
 ### Notes Toggle
-An outline button (key N) that adds `.show-notes` to the body and remembers the choice. It reveals the artist's brief: panel numbers, speaker names over bubbles, shot notes on drawn panels, missing-art flags, cast roles and design notes. Off by default, so the work leads.
+Artists and writers only: `&notes` on the address shows an outline button (key N) that toggles `.show-notes` on the body. Nothing is remembered, and readers never see the control. It reveals the artist's brief: panel numbers, speaker names over bubbles, shot notes on drawn panels, missing-art flags, cast roles and design notes. Off by default, so the work leads.
 
 ### Manga Page and Panels
 A sheet-paper page with an ink-framed panel grid. Storyboard panels without art show a halftone screentone on panel tone with the shot note as the picture, in Literata italic at the panel foot. Dark panels invert to ink with cream text. On phones the page becomes a single column, one panel per row at the panel's own aspect ratio.
 
 ### Lettering
 Five bubble kinds, all live Comic Neue text positioned by `--x`/`--y` percentages: **speech** (white oval, ink rule, pointed tail at bl/br/tl/tr or none), **thought** (dotted oval, trailing circles), **whisper** (dashed oval, 400 weight, softer ink), **shout** (uppercase in a jagged burst), and **narration** (square caption on narration paper, left aligned; inverts on dark panels). Sound effects are Bangers with a sheet-paper stroke, rotated -8deg, sized per effect. Ambient sounds (rain, a fridge) use the quiet variant: Comic Neue italic 700, small, slate (#4a575d), no stroke.
+On phones a bubble or panel may carry its own placement (`phone` in `work.js`). Faces stay clear, bubbles never touch, and the tail is on the speaker's side; give the panel more height before shrinking the lettering.
 
 ### Prose Reader
 A 68ch Literata column at 1.1875rem/1.72. Fiction indents every paragraph after the first by 1.4em with no gap; posts use 1.1em spacing and no indent. A scene break is a 56px by 3px band-colour rule, and the paragraph after it is not indented. Blockquotes take a 3px band rule and muted italic. Links are cream with a 2px band underline. Chapters sit under a collapsible contents list and close with outlined previous/next links.

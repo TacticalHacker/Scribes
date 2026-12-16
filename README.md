@@ -49,6 +49,7 @@ Every work is a paperback in the library, and its band colour tells readers the 
    - optionally `palette`: the work's two colours, which show in the cover roundel
    - optionally `subtitle` and `subtitleLang`: a second title line, such as the title in its original language (`subtitle: 'もう少し近くへ', subtitleLang: 'ja'`). It shows under the title on the cover and in the headings.
 3. Add `'<slug>'` to `works/catalog.js`.
+4. So a shared link shows a title and picture, copy `works/_kit-manga/index.html` into the folder, edit its tags, add a 1200×630 `share.jpg` without spoilers, and set `sharePage: true` in `work.js`. The reader's **Copy link** button then shares that page.
 
 The newest work by `published` date leads the library page.
 
@@ -78,29 +79,30 @@ Each manga has `pages`, and each page has `panels`:
 | Panel field | Meaning |
 | --- | --- |
 | `grid: [col, row, w, h]` | Placement on a 6×4 grid by default. Set `cols` and `rows` on the page to change it. |
-| `shot` | What the panel shows. Readers see it on storyboard panels; the artist sees it under Notes. |
-| `art`, `alt`, `focus` | The image, its description, and the crop focus. |
+| `shot` | What the panel shows, written for the artist. Readers see it only on storyboard panels. |
+| `art`, `alt`, `focus` | The image, its description for screen readers (write what is visible; `shot` is not used for this), and the crop focus. |
+| `phone` | Optional, phones only: `{ ar, focus, head }`. `ar` reshapes the panel (lower is taller); `head` leaves that % above the art for lettering (close-ups with a `backdrop`). |
 | `frame` | `default`, `heavy`, `dark` or `none`. |
 | `backdrop`, `backdropFocus` | Optional. A setting image (e.g. `art/setting/cafe.webp`) shown as a soft, blurred wall behind art drawn on plain paper, so close-ups sit inside the scene. `backdropFocus` picks which part of it shows (`'6% 50%'`). Pick a light area; the art is multiplied over it and the art file isn't changed. |
-| `bubbles` | `{ kind, who, text, at, tail, w, wMin }`. Kinds: `speech`, `thought`, `shout`, `whisper`, `narration`. `wMin` sets the narrowest width on phones (default 52%) so side-by-side bubbles don't overlap. |
+| `bubbles` | `{ kind, who, text, at, tail, w, wMin, phone }`. Kinds: `speech`, `thought`, `shout`, `whisper`, `narration`. `wMin` sets the narrowest width on phones (default 52%). `phone: { at, w, tail }` places the bubble separately on phones, at exactly that width. |
 | `sfx` | `{ text, at, size, rotate, color, quiet }`. Set `quiet: true` for soft ambient sounds. |
 
 Lettering stays live text over the art. Never bake words into images.
 
-On phones, panels stack one per row and keep their printed shape.
+On phones, panels stack one per row and keep their printed shape unless `phone` says otherwise. Lettering is a fixed 15px there, so check each panel at 320–430px wide: faces clear, bubbles not touching, tails on the speaker.
 
-`characters[].summary` is what readers see. These fields are the artist's brief and show only when the reader's **Notes** toggle is on:
+`characters[].summary` is what readers see. These fields are the artist's brief. Readers never see them. Artists and writers open the work with `&notes` on the address (`reader.html?work=dev-and-kiran&notes`), which shows them and adds a **Notes** toggle:
 - `look`, `acting`, `swatches`, `role`
 - `artistNotes`
 
-Spoilers are fine there.
+Spoilers are fine there. This keeps them out of a reader's way; it doesn't keep them secret, since `work.js` is public.
 
 ## Reader keys
 
 These work on manga pages:
 
 - `J`/`K` or `←`/`→`: turn pages. Reversed for `direction: 'rtl'`.
-- `N`: Notes.
+- `N`: Notes (artist view only).
 
 ## Design
 

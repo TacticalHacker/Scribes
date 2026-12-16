@@ -285,6 +285,17 @@
     node.style.setProperty('--y', xy[1]);
   }
 
+  // The one-column phone layout; keep in step with the media query in scribes.css.
+  const PHONE = window.matchMedia('(max-width: 599px)');
+
+  // Some bubbles point their tail differently on phones, where they sit somewhere else.
+  function syncTails() {
+    document.querySelectorAll('[data-tail-phone]').forEach(function (n) {
+      n.dataset.tail = PHONE.matches ? n.dataset.tailPhone : n.dataset.tailBase;
+    });
+  }
+  if (PHONE.addEventListener) PHONE.addEventListener('change', syncTails);
+
   function defaultTail(xy) {
     const side = xy[0] < 34 ? 'l' : xy[0] > 66 ? 'r' : '';
     return (xy[1] <= 50 ? 'b' : 't') + side;
@@ -297,10 +308,24 @@
     const xy = anchor(b.at, 'top-left');
     place(node, xy);
 
-    if (b.tail && TAILS.indexOf(b.tail) < 0) warn(ctx, 'unknown tail "' + b.tail + '"');
-    let tail = b.tail || defaultTail(xy);
-    if (kind === 'narration' || kind === 'shout' || TAILS.indexOf(tail) < 0) tail = 'none';
-    node.dataset.tail = tail;
+    function tailFor(wanted, at) {
+      if (wanted && TAILS.indexOf(wanted) < 0) warn(ctx, 'unknown tail "' + wanted + '"');
+      const tail = wanted || defaultTail(at);
+      return kind === 'narration' || kind === 'shout' || TAILS.indexOf(tail) < 0 ? 'none' : tail;
+    }
+    node.dataset.tail = tailFor(b.tail, xy);
+
+    // Phone-only placement: { at, w, tail }. Anything left out follows the sheet.
+    const ph = b.phone;
+    if (ph) {
+      const pxy = anchor(ph.at || b.at, 'top-left');
+      node.style.setProperty('--mx', pxy[0]);
+      node.style.setProperty('--my', pxy[1]);
+      if (ph.w) { node.style.setProperty('--mw', ph.w + '%'); node.classList.add('bubble--phone-sized'); }
+      node.dataset.tailBase = node.dataset.tail;
+      node.dataset.tailPhone = tailFor(ph.tail || b.tail, pxy);
+      if (PHONE.matches) node.dataset.tail = node.dataset.tailPhone;
+    }
 
     if (b.w) { node.style.setProperty('--w', b.w + '%'); node.classList.add('bubble--sized'); }
     if (b.wMin) node.style.setProperty('--w-min', b.wMin + '%'); // narrowest width on phones (default 52)
@@ -342,6 +367,10 @@
     // Shape of this panel on the printed sheet, used when phones stack panels full-width.
     const ratio = (w / cols) / ((h / rows) * 1.414);
     fig.style.setProperty('--panel-ar', Math.min(1.7, Math.max(0.75, ratio)).toFixed(3));
+    // Phone-only framing: { ar, focus, head }. `head` leaves room above the art for lettering.
+    const phone = p.phone || {};
+    if (phone.ar) fig.style.setProperty('--phone-ar', phone.ar);
+    if (phone.head) { fig.style.setProperty('--head', phone.head + '%'); fig.classList.add('panel--head'); }
 
     const frame = el('div', 'panel__frame');
     // Optional: a soft, blurred setting image behind the art, so close-ups drawn on plain paper
@@ -358,10 +387,13 @@
       fig.classList.add('panel--has-art');
       const img = el('img', 'panel__art');
       img.src = 'works/' + work.slug + '/' + p.art;
-      img.alt = p.alt || p.shot || '';
+      // Never fall back to `shot`: it is the artist's brief, not a description of the picture.
+      img.alt = p.alt || '';
+      if (!p.alt) warn(ctx, 'no alt text for ' + p.art);
       img.loading = 'lazy';
       img.decoding = 'async';
-      if (p.focus) img.style.objectPosition = p.focus;
+      if (p.focus) img.style.setProperty('--focus', p.focus);
+      if (phone.focus) img.style.setProperty('--phone-focus', phone.focus);
       img.onerror = function () {
         warn(ctx, 'missing art ' + p.art);
         img.remove();

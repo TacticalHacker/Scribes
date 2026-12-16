@@ -43,7 +43,7 @@ For manga, the lettering (dialogue, captions, SFX) stays editable text over the 
 - **Manga reader.**
   - A full printed sheet on desktop and in print.
   - On phones, one panel per row.
-  - Keyboard paging, plus a Notes toggle that reveals the artist's brief (shot notes, speakers, character design notes).
+  - Keyboard paging. Artists and writers can add `&notes` to the address for a Notes toggle that reveals the artist's brief (shot notes, speakers, character design notes).
 - **Prose reader.** Chapters with a comfortable reading measure.
 - **Library.** Lists works of every format, with writer bylines.
 - **Undecided.**

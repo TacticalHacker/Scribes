@@ -5,7 +5,7 @@
  *   2. Change `slug` below to match the folder name
  *   3. Add '<your-slug>' to works/catalog.js
  *
- * View it at reader.html?work=_kit-manga
+ * View it at reader.html?work=_kit-manga&notes   (&notes shows the artist's brief)
  */
 Scribes.work({
   slug: '_kit-manga',               // must match the folder name
@@ -18,6 +18,7 @@ Scribes.work({
   direction: 'ltr',                 // 'ltr' (western) or 'rtl' (traditional manga)
   palette: ['#2f5a45', '#b4532a'],  // the work's own two colours (shown in the cover roundel)
   // cover: 'art/cover.jpg',        // optional; path is relative to this folder
+  // sharePage: true,               // the Copy link button shares index.html in this folder (copy it from the kit)
 
   pages: [
     {
@@ -28,7 +29,7 @@ Scribes.work({
         {
           // grid: [column, row, width, height] in grid cells, 1-based.
           grid: [1, 1, 6, 1],
-          shot: 'Wide establishing shot. "shot" is the note to the artist; it shows on empty panels and under the Notes toggle.',
+          shot: 'Wide establishing shot. "shot" is the note to the artist; it shows on empty panels and in the artist view.',
           bubbles: [
             { kind: 'narration', text: 'Narration: a square caption box. No tail.', at: 'top-left' },
           ],
@@ -85,6 +86,9 @@ Scribes.work({
           // art: 'art/p2-5.jpg',   // relative to this folder; jpg / png / webp
           // alt: 'Describe the art for screen readers',
           // focus: '50% 30%',      // which part of the image to keep when cropping
+          // Phones show one panel per row. If lettering covers a face there, move it for phones only:
+          // phone: { ar: 1.2, head: 12 },   // taller panel; `head` = % of room left above the art
+          // and on a bubble: phone: { at: [0, 100], w: 70, tail: 'tr' }
           shot: 'Once art exists, add art: "art/file.jpg". Bubbles stay as live text on top, so the art never has lettering baked in.',
           bubbles: [
             { kind: 'speech', text: 'at: [x, y] takes numbers 0–100.\nUse \\n for a line break.', at: [50, 0], tail: 'b' },

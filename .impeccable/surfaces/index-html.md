@@ -26,7 +26,7 @@ related_targets: ["reader.html"]
 
 ## Audience and job
 
-Public readers, mostly on phones, opening a shared link to read one work, then browsing for the next. Writers and artists are secondary; they use the Notes toggle.
+Public readers, mostly on phones, opening a shared link to read one work, then browsing for the next. Writers and artists are secondary; they reach the Notes toggle by adding `&notes` to the address.
 
 ## Constraints
 
