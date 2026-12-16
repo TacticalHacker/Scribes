@@ -250,7 +250,7 @@ Scribes.work({
           grid: [1, 3, 3, 1],
           art: 'art/panels/p4-4-first-kiss.webp',
           alt: 'Dev and Kiran kiss across the counter, Kiran still holding the apron string.',
-          focus: '50% 30%',
+          focus: '60% 30%',
           shot: 'The first kiss, in profile over the counter. Soft and careful, eyes closed.',
           bubbles: [{ kind: 'narration', text: 'The first kiss was soft enough to be a question.', at: 'bottom-left', w: 70, phone: { at: [0,100], w: 48 } }],
         },
