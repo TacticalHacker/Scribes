@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scribes · Reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Comic+Neue:wght@400;700&family=Bangers&display=swap">
+  <link rel="stylesheet" href="assets/css/scribes.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Reader">
+    <a class="topbar__home" href="index.html" title="Back to the shelf">Scribes</a>
+    <span class="topbar__title" id="bar-title"></span>
+    <span class="topbar__count" id="bar-count" aria-live="polite"></span>
+    <button class="btn" id="notes-toggle" type="button" aria-pressed="false" title="Show shot notes and speaker names (N)">Notes</button>
+    <a class="btn" href="#cast" id="cast-link" hidden>Cast</a>
+  </nav>
+
+  <main class="reader" id="reader"></main>
+
+  <script src="assets/js/scribes.js"></script>
+  <script>
+    (function () {
+      const el = Scribes.el;
+      const reader = document.getElementById('reader');
+      const params = new URLSearchParams(location.search);
+
+      /* Notes toggle: shot descriptions + speaker tags, remembered between visits. */
+      const toggle = document.getElementById('notes-toggle');
+      function setNotes(on) {
+        document.body.classList.toggle('show-notes', on);
+        toggle.setAttribute('aria-pressed', String(on));
+        try { localStorage.setItem('scribes.notes', on ? '1' : '0'); } catch (e) {}
+      }
+      toggle.addEventListener('click', function () {
+        setNotes(!document.body.classList.contains('show-notes'));
+      });
+      try { setNotes(localStorage.getItem('scribes.notes') === '1'); } catch (e) {}
+
+      function fail(message) {
+        const box = el('div', 'story-head');
+        box.appendChild(el('p', 'load-error', message));
+        const back = el('a', 'btn', '← Back to the shelf');
+        back.href = 'index.html';
+        box.appendChild(back);
+        reader.appendChild(box);
+      }
+
+      function render(story) {
+        document.title = story.title + ' · Scribes';
+        document.getElementById('bar-title').textContent = story.title;
+        if (story.palette && story.palette[1]) document.documentElement.style.setProperty('--accent', story.palette[1]);
+
+        const head = el('header', 'story-head');
+        if (story.kicker) head.appendChild(el('p', 'story-head__kicker', story.kicker));
+        head.appendChild(el('h1', 'story-head__title', story.title));
+        if (story.blurb) head.appendChild(el('p', 'story-head__blurb', story.blurb));
+        const s = Scribes.stats(story);
+        const meta = el('div', 'story-head__meta');
+        meta.appendChild(el('span', 'chip chip--' + (story.status || 'draft'), Scribes.statusLabel(story.status)));
+        meta.appendChild(el('span', null, s.pages + (s.pages === 1 ? ' page' : ' pages') + ' · ' + s.drawn + '/' + s.panels + ' panels drawn'));
+        if (story.direction === 'rtl') meta.appendChild(el('span', 'story-head__dir', 'Reads right to left'));
+        head.appendChild(meta);
+        reader.appendChild(head);
+
+        Scribes.renderPages(story, reader);
+
+        if (story.next) {
+          const next = el('aside', 'next-card');
+          next.appendChild(el('h2', null, story.next.title));
+          if (story.next.text) next.appendChild(el('p', null, story.next.text));
+          reader.appendChild(next);
+        }
+
+        Scribes.renderCast(story, reader);
+        if (document.getElementById('cast')) document.getElementById('cast-link').hidden = false;
+
+        const hint = el('p', 'hint');
+        hint.innerHTML = '<kbd>J</kbd>/<kbd>K</kbd> or <kbd>←</kbd>/<kbd>→</kbd> to turn pages · <kbd>N</kbd> for notes';
+        reader.appendChild(hint);
+
+        wirePaging(story);
+        if (location.hash) {
+          const target = document.getElementById(location.hash.slice(1));
+          if (target) target.scrollIntoView();
+        }
+      }
+
+      /* Page counter + keyboard paging. */
+      function wirePaging(story) {
+        const sheets = Array.from(document.querySelectorAll('.sheet'));
+        const count = document.getElementById('bar-count');
+        if (!sheets.length) return;
+        let current = 0;
+
+        function update() {
+          const mid = window.innerHeight * 0.4;
+          let idx = 0;
+          sheets.forEach(function (sh, i) {
+            if (sh.getBoundingClientRect().top <= mid) idx = i;
+          });
+          current = idx;
+          count.textContent = (idx + 1) + ' / ' + sheets.length;
+        }
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+
+        function go(delta) {
+          const next = Math.max(0, Math.min(sheets.length - 1, current + delta));
+          const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          sheets[next].scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+        }
+
+        const rtl = story.direction === 'rtl';
+        document.addEventListener('keydown', function (e) {
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+          const k = e.key;
+          if (k === 'n' || k === 'N') { toggle.click(); return; }
+          if (k === 'j') { e.preventDefault(); go(1); }
+          else if (k === 'k') { e.preventDefault(); go(-1); }
+          else if (k === 'ArrowRight') { e.preventDefault(); go(rtl ? -1 : 1); }
+          else if (k === 'ArrowLeft') { e.preventDefault(); go(rtl ? 1 : -1); }
+        });
+      }
+
+      const slug = params.get('story');
+      const pick = slug
+        ? Promise.resolve(slug)
+        : Scribes.loadCatalog().then(function (slugs) { return slugs[0]; });
+
+      pick
+        .then(function (s) {
+          if (!s) throw new Error('No stories yet. Add one to stories/catalog.js.');
+          return Scribes.loadStory(s);
+        })
+        .then(render)
+        .catch(function (err) { fail(err.message); });
+    })();
+  </script>
+</body>
+</html>

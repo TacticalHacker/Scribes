@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scribes</title>
+  <meta name="description" content="Short BL manga, panel by panel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Comic+Neue:wght@400;700&family=Bangers&display=swap">
+  <link rel="stylesheet" href="assets/css/scribes.css">
+</head>
+<body>
+  <header class="shelf-head">
+    <h1 class="wordmark">Scribes<em>.</em></h1>
+    <p class="tagline">Short BL manga, panel by panel. New stories land on this shelf as they're drawn.</p>
+  </header>
+
+  <main>
+    <div id="errors"></div>
+    <p class="shelf-label">The shelf</p>
+    <div class="shelf" id="shelf"></div>
+  </main>
+
+  <footer class="workshop">
+    Workshop: <a href="reader.html?story=_template">panel kit</a> shows every panel, bubble and SFX option the skeleton supports.
+  </footer>
+
+  <script src="assets/js/scribes.js"></script>
+  <script src="stories/catalog.js"></script>
+  <script>
+    (function () {
+      const el = Scribes.el;
+      const shelf = document.getElementById('shelf');
+      const errors = document.getElementById('errors');
+
+      function card(story) {
+        const a = el('a', 'card');
+        a.href = 'reader.html?story=' + encodeURIComponent(story.slug);
+
+        const cover = el('div', 'cover');
+        if (story.cover) {
+          const img = el('img');
+          img.src = 'stories/' + story.slug + '/' + story.cover;
+          img.alt = '';
+          cover.appendChild(img);
+        } else {
+          cover.classList.add('cover--generated');
+          const pal = story.palette || [];
+          if (pal[0]) cover.style.setProperty('--c1', pal[0]);
+          if (pal[1]) cover.style.setProperty('--c2', pal[1]);
+          if (story.kicker) cover.appendChild(el('span', 'cover__kicker', story.kicker));
+          cover.appendChild(el('p', 'cover__title', story.title));
+        }
+        a.appendChild(cover);
+
+        a.appendChild(el('h2', 'card__title', story.title));
+        if (story.blurb) a.appendChild(el('p', 'card__blurb', story.blurb));
+
+        const s = Scribes.stats(story);
+        const meta = el('div', 'card__meta');
+        meta.appendChild(el('span', 'chip chip--' + (story.status || 'draft'), Scribes.statusLabel(story.status)));
+        meta.appendChild(el('span', null, s.pages + (s.pages === 1 ? ' page' : ' pages') + ' · ' + s.drawn + '/' + s.panels + ' panels drawn'));
+        a.appendChild(meta);
+        return a;
+      }
+
+      function soonCard() {
+        const d = el('div', 'card card--soon');
+        const cover = el('div', 'cover');
+        cover.appendChild(el('p', 'cover__title', 'More to come'));
+        d.appendChild(cover);
+        return d;
+      }
+
+      Scribes.loadCatalog()
+        .then(function (slugs) {
+          return Promise.allSettled(slugs.map(Scribes.loadStory));
+        })
+        .then(function (results) {
+          results.forEach(function (r) {
+            if (r.status === 'fulfilled') shelf.appendChild(card(r.value));
+            else errors.appendChild(el('p', 'load-error', r.reason.message));
+          });
+          shelf.appendChild(soonCard());
+        })
+        .catch(function (err) {
+          errors.appendChild(el('p', 'load-error', err.message));
+        });
+    })();
+  </script>
+</body>
+</html>
