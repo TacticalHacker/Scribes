@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T12:46:03+00:00",
+  "title": "Design System: Scribes",
+  "extensions": {
+    "colorMeta": {
+      "stock": {
+        "role": "neutral",
+        "displayName": "Espresso Stock",
+        "canonical": "#1b1917",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282624",
+          "#474442",
+          "#686663",
+          "#8b8986",
+          "#b0adab",
+          "#d2d1cf",
+          "#efeeed"
+        ]
+      },
+      "stock-raised": {
+        "role": "neutral",
+        "displayName": "Raised Stock",
+        "canonical": "#24211e",
+        "tonalRamp": [
+          "#0d0b08",
+          "#292623",
+          "#484441",
+          "#696562",
+          "#8c8885",
+          "#b1ada9",
+          "#d2d1cf",
+          "#f0eeec"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#3d3732",
+        "tonalRamp": [
+          "#0e0a07",
+          "#2a2521",
+          "#4a443f",
+          "#6b655f",
+          "#8f8882",
+          "#b4aca6",
+          "#d3d0ce",
+          "#f1eeeb"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#6a5d52",
+        "tonalRamp": [
+          "#100a06",
+          "#2d251e",
+          "#4f4238",
+          "#706358",
+          "#94867b",
+          "#b9ab9f",
+          "#d8cfc8",
+          "#f4ede7"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#f2ece2",
+        "tonalRamp": [
+          "#0c0b08",
+          "#282623",
+          "#49443c",
+          "#6a655d",
+          "#8e887f",
+          "#b3ada4",
+          "#d5d0c7",
+          "#f4eee4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1b1917",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282624",
+          "#474442",
+          "#686663",
+          "#8b8986",
+          "#b0adab",
+          "#d2d1cf",
+          "#efeeed"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Reading Text",
+        "canonical": "#ece4d6",
+        "tonalRamp": [
+          "#0d0b07",
+          "#282622",
+          "#4b4439",
+          "#6c6559",
+          "#8f887b",
+          "#b5ada0",
+          "#d7d0c3",
+          "#f5ede0"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#b3a796",
+        "tonalRamp": [
+          "#0e0b06",
+          "#2a2620",
+          "#4e4334",
+          "#6f6455",
+          "#938777",
+          "#b8ac9b",
+          "#dacfc0",
+          "#f6ede0"
+        ]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Quiet",
+        "canonical": "#9a8d7f",
+        "tonalRamp": [
+          "#0e0a07",
+          "#2b251f",
+          "#4e4336",
+          "#706457",
+          "#948779",
+          "#b9ab9d",
+          "#dacfc4",
+          "#f6ede3"
+        ]
+      },
+      "band-manga": {
+        "role": "primary",
+        "displayName": "Manga Cerise",
+        "canonical": "#e0517f",
+        "tonalRamp": [
+          "#210008",
+          "#4b0521",
+          "#89003a",
+          "#b3235a",
+          "#dd4e7c",
+          "#ff75a1",
+          "#ffabc7",
+          "#ffcfe6"
+        ]
+      },
+      "band-story": {
+        "role": "primary",
+        "displayName": "Story Orange",
+        "canonical": "#e2702b",
+        "tonalRamp": [
+          "#1f0100",
+          "#451500",
+          "#831300",
+          "#ac3e00",
+          "#d5641a",
+          "#ff8a48",
+          "#ffb788",
+          "#ffd9b0"
+        ]
+      },
+      "band-novel": {
+        "role": "primary",
+        "displayName": "Novel Green",
+        "canonical": "#3a9a68",
+        "tonalRamp": [
+          "#001103",
+          "#003018",
+          "#00572a",
+          "#097a4a",
+          "#3f9e6c",
+          "#67c490",
+          "#a3e2bb",
+          "#c8fedc"
+        ]
+      },
+      "band-post": {
+        "role": "primary",
+        "displayName": "Post Blue",
+        "canonical": "#5b8ae0",
+        "tonalRamp": [
+          "#010923",
+          "#10244c",
+          "#153f8e",
+          "#3662b5",
+          "#5887dd",
+          "#7cadff",
+          "#acd2ff",
+          "#cef0ff"
+        ]
+      },
+      "sheet-paper": {
+        "role": "manga-paper",
+        "displayName": "Sheet Paper",
+        "canonical": "#fbf8f1",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272624",
+          "#47453f",
+          "#686660",
+          "#8c8983",
+          "#b0aea7",
+          "#d3d1cb",
+          "#f1eee7"
+        ]
+      },
+      "panel-tone": {
+        "role": "manga-paper",
+        "displayName": "Panel Tone",
+        "canonical": "#f1ece2",
+        "tonalRamp": [
+          "#0c0b08",
+          "#282623",
+          "#49453c",
+          "#6a665d",
+          "#8d8980",
+          "#b2ada4",
+          "#d5d0c8",
+          "#f3eee4"
+        ]
+      },
+      "narration-paper": {
+        "role": "manga-paper",
+        "displayName": "Narration Paper",
+        "canonical": "#f7f0e0",
+        "tonalRamp": [
+          "#0d0b07",
+          "#282622",
+          "#4a4437",
+          "#6c6658",
+          "#8f897a",
+          "#b4ad9e",
+          "#d6d0c3",
+          "#f5eede"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Newest work title on the library."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Work title in the reader head."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Chapter titles."
+      },
+      "imprint-caps": {
+        "displayName": "Imprint Caps",
+        "purpose": "The SCRIBES wordmark."
+      },
+      "section-caps": {
+        "displayName": "Section Caps",
+        "purpose": "Section heads such as The library and Cast."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Ticket, buttons, filters, format links, chips."
+      },
+      "ui": {
+        "displayName": "UI Body",
+        "purpose": "Default chrome text on stock."
+      },
+      "blurb": {
+        "displayName": "Blurb",
+        "purpose": "Work blurbs in Literata."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose chapters and posts."
+      },
+      "lettering": {
+        "displayName": "Lettering",
+        "purpose": "Manga bubbles and captions."
+      },
+      "sfx": {
+        "displayName": "SFX",
+        "purpose": "Loud manga sound effects."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-drop",
+        "value": "0 30px 60px -32px #000",
+        "purpose": "The manga page only, a printed sheet lying on the stock. Removed in print."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Cover lift (0.4s, translateY -6px) on shelf hover and Read arrow slide (0.35s, 6px); both only under prefers-reduced-motion: no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "599px",
+        "purpose": "max-width: phone feature layout, two-column shelf, one manga panel per row."
+      },
+      {
+        "name": "tablet",
+        "value": "860px",
+        "purpose": "max-width: feature stacks, format links scroll."
+      }
+    ],
+    "bandLaw": {
+      "manga": "#e0517f",
+      "story": "#e2702b",
+      "novel": "#3a9a68",
+      "post": "#5b8ae0",
+      "mechanism": "[data-format] sets --band; components read var(--band)."
+    },
+    "burstClipPath": "polygon(50.0% 0.0%, 58.7% 12.0%, 71.7% 5.0%, 74.3% 19.5%, 89.1% 18.8%, 85.1% 33.1%, 98.7% 38.9%, 89.0% 50.0%, 98.7% 61.1%, 85.1% 66.9%, 89.1% 81.2%, 74.3% 80.5%, 71.7% 95.0%, 58.7% 88.0%, 50.0% 100.0%, 41.3% 88.0%, 28.3% 95.0%, 25.7% 80.5%, 10.9% 81.2%, 14.9% 66.9%, 1.3% 61.1%, 11.0% 50.0%, 1.3% 38.9%, 14.9% 33.1%, 10.9% 18.8%, 25.7% 19.5%, 28.3% 5.0%, 41.3% 12.0%)"
+  },
+  "components": [
+    {
+      "name": "Paperback Cover",
+      "kind": "card",
+      "refersTo": "cover",
+      "description": "Three-band 2:3 cover: format label, cream title band with band double hairlines, palette roundel. Band colour = format.",
+      "html": "<div class=\"ds-cover\" style=\"--band:#e0517f\"><div class=\"ds-cover__band\"><span class=\"ds-cover__format\">Manga</span></div><div class=\"ds-cover__title-band\"><p class=\"ds-cover__title\">Dev &amp; Kiran</p><p class=\"ds-cover__writer\">Babua</p></div><div class=\"ds-cover__band\"><span class=\"ds-cover__mark\" style=\"--m1:#2f5d46;--m2:#b5532b\"></span></div></div>",
+      "css": ".ds-cover{container-type:inline-size;display:grid;grid-template-rows:25% 1fr 25%;aspect-ratio:2/3;width:220px;background:var(--band,#e0517f);color:#1b1917;overflow:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1)}.ds-cover:hover{transform:translateY(-6px)}.ds-cover__band{display:flex;align-items:center;justify-content:center}.ds-cover__format{padding-top:.2em;font:700 7.4cqi/1 'Josefin Sans',Futura,sans-serif;letter-spacing:.28em;text-transform:uppercase}.ds-cover__title-band{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4cqi;padding:6cqi 9cqi;background:#f2ece2;box-shadow:inset 0 1.4cqi 0 #f2ece2,inset 0 2.4cqi 0 var(--band,#e0517f),inset 0 -1.4cqi 0 #f2ece2,inset 0 -2.4cqi 0 var(--band,#e0517f);text-align:center}.ds-cover__title{margin:0;font:700 12.5cqi/1.02 'Josefin Sans',Futura,sans-serif;color:#1b1917}.ds-cover__writer{margin:0;font:600 max(11px,5.6cqi)/1.2 'Josefin Sans',Futura,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#4a423a}.ds-cover__mark{width:22cqi;aspect-ratio:1;border-radius:50%;border:1.6cqi solid #f2ece2;background:linear-gradient(135deg,var(--m1,#f2ece2) 0 50%,var(--m2,#1b1917) 50% 100%)}"
+    },
+    {
+      "name": "Ticket",
+      "kind": "custom",
+      "refersTo": "ticket",
+      "description": "Format · writer · length · status, always in that order; format first in cream behind a band dot.",
+      "html": "<p class=\"ds-ticket\" style=\"--band:#e0517f\"><span class=\"ds-ticket__fact\">Manga</span><span class=\"ds-ticket__fact\">Babua</span><span class=\"ds-ticket__fact\">2 pages</span><span class=\"ds-ticket__fact\">Ongoing, storyboard</span></p>",
+      "css": ".ds-ticket{display:flex;flex-wrap:wrap;gap:2px 10px;margin:0;padding:12px;background:#1b1917;font:600 15px/1.5 'Josefin Sans',Futura,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b3a796}.ds-ticket__fact{white-space:nowrap}.ds-ticket__fact+.ds-ticket__fact::before{content:'\\00b7';margin-right:10px;color:#9a8d7f}.ds-ticket__fact:first-child{color:#f2ece2}.ds-ticket__fact:first-child::before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--band,#e0517f)}"
+    },
+    {
+      "name": "Read Button",
+      "kind": "button",
+      "refersTo": "read-button",
+      "description": "The one solid action: band fill, ink capitals, arrow slides on hover.",
+      "html": "<a class=\"ds-read\" href=\"#\" style=\"--band:#e0517f\"><span>Read</span><svg viewBox=\"0 0 22 12\" aria-hidden=\"true\"><path d=\"M0 6h20M15 1l5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></a>",
+      "css": ".ds-read{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:6px 30px 0;background:var(--band,#e0517f);color:#1b1917;font:700 20px/1 'Josefin Sans',Futura,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}.ds-read svg{width:22px;height:12px;margin-top:-5px;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-read:hover svg{transform:translateX(6px)}.ds-read:focus-visible{outline:3px solid #f2ece2;outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button / Notes Toggle",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Hairline outline button; pressed fills cream. Used for Notes, Copy link, Back to the library.",
+      "html": "<button class=\"ds-btn\" type=\"button\" aria-pressed=\"false\">Notes</button> <button class=\"ds-btn\" type=\"button\" aria-pressed=\"true\">Notes</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px 0;border:1px solid #6a5d52;background:transparent;color:#ece4d6;font:600 14px/1 'Josefin Sans',Futura,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:0}.ds-btn:hover{border-color:#b3a796}.ds-btn:focus-visible{outline:3px solid #f2ece2;outline-offset:3px}.ds-btn[aria-pressed=true]{background:#f2ece2;color:#1b1917;border-color:#f2ece2}"
+    },
+    {
+      "name": "Format Filter",
+      "kind": "chip",
+      "refersTo": "filter",
+      "description": "Shelf filter with band dot; shown only for formats present, hidden when one format exists.",
+      "html": "<button class=\"ds-filter\" aria-pressed=\"true\">All</button> <button class=\"ds-filter ds-filter--fmt\" style=\"--band:#e2702b\" aria-pressed=\"false\">Stories</button>",
+      "css": ".ds-filter{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:4px 16px 0;background:transparent;border:1px solid #6a5d52;color:#ece4d6;font:600 14px/1 'Josefin Sans',Futura,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.ds-filter--fmt::before{content:'';width:11px;height:11px;border-radius:50%;margin-top:-3px;background:var(--band)}.ds-filter:hover{border-color:#b3a796}.ds-filter:focus-visible{outline:3px solid #f2ece2;outline-offset:3px}.ds-filter[aria-pressed=true]{background:#f2ece2;border-color:#f2ece2;color:#1b1917}"
+    },
+    {
+      "name": "Imprint Bar",
+      "kind": "nav",
+      "refersTo": "imprint",
+      "description": "Roundel, spaced-caps wordmark, format links with band dots.",
+      "html": "<header class=\"ds-imprint\"><a class=\"ds-imprint__home\" href=\"#\"><svg class=\"ds-roundel\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f2ece2\"/><circle cx=\"32\" cy=\"32\" r=\"25\" fill=\"none\" stroke=\"#1b1917\" stroke-width=\"3\"/><text x=\"32\" y=\"45\" text-anchor=\"middle\" font-family=\"Josefin Sans, Futura, sans-serif\" font-weight=\"700\" font-size=\"32\" fill=\"#1b1917\">S</text></svg><span class=\"ds-imprint__name\">Scribes</span></a><nav><a class=\"ds-fmt\" href=\"#\" style=\"--band:#e0517f\" aria-current=\"true\">Manga</a><a class=\"ds-fmt\" href=\"#\" style=\"--band:#5b8ae0\">Posts</a></nav></header>",
+      "css": ".ds-imprint{display:flex;align-items:center;gap:28px;min-height:84px;padding:0 24px;background:#1b1917;border-bottom:1px solid #3d3732}.ds-imprint__home{display:flex;align-items:center;gap:14px;color:#f2ece2;text-decoration:none}.ds-roundel{width:44px;height:44px}.ds-imprint__name{padding-top:3px;font:700 22px/1 'Josefin Sans',Futura,sans-serif;letter-spacing:.32em;text-transform:uppercase}.ds-imprint nav{margin-left:auto;display:flex;gap:4px}.ds-fmt{display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 12px 0;font:600 15px/1 'Josefin Sans',Futura,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#b3a796}.ds-fmt::before{content:'';width:12px;height:12px;border-radius:50%;margin-top:-3px;background:var(--band)}.ds-fmt:hover,.ds-fmt[aria-current=true]{color:#f2ece2}.ds-fmt:focus-visible{outline:3px solid #f2ece2;outline-offset:3px}"
+    },
+    {
+      "name": "Speech Bubbles",
+      "kind": "custom",
+      "refersTo": "speech-bubble",
+      "description": "Live Comic Neue lettering: speech, thought (dotted), whisper (dashed), narration (square caption), and a Bangers SFX.",
+      "html": "<div class=\"ds-panel\"><p class=\"ds-bubble\">I could make you a list.</p><p class=\"ds-bubble ds-bubble--thought\">Again?</p><p class=\"ds-bubble ds-bubble--whisper\">not now</p><p class=\"ds-bubble ds-bubble--narration\">Closing time.</p><span class=\"ds-sfx\">HA</span><span class=\"ds-sfx-quiet\">tap tap tap</span></div>",
+      "css": ".ds-panel{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:20px;width:440px;background:radial-gradient(circle,rgba(27,25,23,.13) 0 1.3px,transparent 1.5px) 0 0/6px 6px,#f1ece2;border:2px solid #1b1917}.ds-bubble{margin:0;padding:.95em 1.3em;background:#fff;color:#1b1917;border:2px solid #1b1917;border-radius:50%;text-align:center;font:700 15px/1.3 'Comic Neue','Comic Sans MS',sans-serif}.ds-bubble--thought{border-style:dotted;border-width:3px;font-weight:400}.ds-bubble--whisper{border-style:dashed;font-weight:400;color:#3d3630}.ds-bubble--narration{border-radius:0;border-width:1.5px;background:#f7f0e0;padding:.55em .8em;text-align:left;font-weight:400}.ds-sfx{font:400 40px/.9 Bangers,'Arial Black',sans-serif;letter-spacing:.03em;color:#1b1917;-webkit-text-stroke:3px #fbf8f1;paint-order:stroke fill;transform:rotate(-8deg)}.ds-sfx-quiet{font:italic 700 14px/1 'Comic Neue',sans-serif;letter-spacing:.08em;color:#4a575d}"
+    },
+    {
+      "name": "Prose Column",
+      "kind": "custom",
+      "refersTo": "body",
+      "description": "68ch Literata column, indented fiction paragraphs, band scene break.",
+      "html": "<article class=\"ds-prose\" style=\"--band:#3a9a68\"><h2>Chapter one</h2><p>The kettle had been on for an hour.</p><p>Nobody touched it.</p><hr class=\"ds-break\"><p>Morning came anyway.</p></article>",
+      "css": ".ds-prose{width:min(68ch,100%);padding:24px;background:#1b1917;color:#ece4d6;font:400 1.1875rem/1.72 Literata,'Iowan Old Style',Georgia,serif}.ds-prose h2{margin:0 0 1.4em;font:700 30px/1.15 'Josefin Sans',Futura,sans-serif;color:#f2ece2}.ds-prose p{margin:0}.ds-prose p+p{text-indent:1.4em}.ds-break{height:3px;width:56px;margin:2.4em auto;border:0;background:var(--band)}.ds-break+p{text-indent:0}"
+    },
+    {
+      "name": "End Card",
+      "kind": "card",
+      "refersTo": "end-card",
+      "description": "Raised stock with a 6px band top edge; centred close with outline actions.",
+      "html": "<section class=\"ds-end\" style=\"--band:#e0517f\"><h2>To be continued</h2><p class=\"ds-end__next\">Next: Scene 2</p><p class=\"ds-end__text\">The next scene is on its way.</p></section>",
+      "css": ".ds-end{width:min(780px,100%);padding:36px 32px 32px;border-top:6px solid var(--band);background:#24211e;text-align:center}.ds-end h2{margin:0;padding-top:4px;font:700 34px/1.1 'Josefin Sans',Futura,sans-serif;letter-spacing:.06em;color:#f2ece2}.ds-end__next{margin:12px 0 0;font:600 16px/1.4 'Josefin Sans',Futura,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b3a796}.ds-end__text{margin:10px auto 0;max-width:44ch;font:400 18px/1.5 Literata,Georgia,serif;color:#ece4d6}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Paperback Imprint",
+    "overview": "Scribes is a small publisher's list laid out on a dark espresso table. Every work is a paperback in a three-band cover, and the band's colour tells a reader what kind of work it is before they read a word: cerise for manga, orange for short stories, green for novels, blue for posts. All formats are equal citizens of one imprint. Nothing about the library says platform: no white page, no hero photograph, no rounded card feed, no counts or metrics.\n\nThe imprint speaks in Josefin Sans spaced capitals (the name, the ticket, the buttons, the section heads), and the work speaks in Literata (blurbs, chapters, posts, shot notes). Structure comes from hairline rules and flat fields of colour, never from lifted surfaces. Square corners everywhere; the only circles are marks: the \"S\" roundel, the format dot, the cover's palette roundel and the speech bubble.\n\nInside the reader each format gets its own room. Manga is a printed sheet of paper set on the stock, lettered in live text with Comic Neue bubbles and Bangers sound effects, and it falls to one panel per row on phones. Prose is a single calm column of about 68 characters. Chrome recedes while someone reads; the artist's brief stays behind the Notes toggle.",
+    "keyCharacteristics": [
+      "Espresso stock (#1b1917) ground with cream (#f2ece2) as the only paper.",
+      "Format is the band colour, everywhere the format appears.",
+      "Three-band paperback covers at one scale on one baseline.",
+      "Josefin Sans spaced capitals for the imprint voice; Literata for reading.",
+      "Hairline rules, square corners, flat colour. One shadow in the system: the manga sheet.",
+      "Manga lettering is live text: five bubble kinds, loud and quiet SFX."
+    ],
+    "rules": [
+      {
+        "name": "The Band Law Rule",
+        "body": "Format is the colour of the band: manga cerise, story orange, novel green, post blue. A band colour appears only to signal its format (cover, format dot, Read button, scene break, blockquote rule, prose link underline, end-card top edge, selection), and every surface that shows a format shows it in its band.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Paper Rule",
+        "body": "Cream (#f2ece2) is the only paper in the site's chrome. The manga sheet is the work's own printed page, not chrome, and keeps its own paper (#fbf8f1).",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "The imprint speaks in Josefin Sans spaced capitals; the work speaks in Literata. Labels, wayfinding and actions are Josefin; anything that is the writer's sentence is Literata.",
+        "section": "typography"
+      },
+      {
+        "name": "The Formats Present Rule",
+        "body": "Format links and filter chips appear only for formats that have works on the shelf, and both are hidden entirely while only one format exists. The cover's band label still carries the format.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Sheet Rule",
+        "body": "Only the manga page casts a shadow. Covers, cards, buttons and the topbar sit flat on the stock.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set `data-format` on any container that shows a work and read `var(--band)` inside it.",
+      "**Do** show the ticket as format · writer · length · status, in that order, wherever a work appears.",
+      "**Do** keep covers at one scale on one baseline (`align-items: end`) in any shelf.",
+      "**Do** use Josefin Sans spaced capitals for labels and actions, and Literata for anything the writer wrote.",
+      "**Do** keep manga dialogue, captions and SFX as live text over the art.",
+      "**Do** hide format links and filters for formats with no works, and hide both while only one format exists.",
+      "**Do** give caps-only Josefin lines a 3 to 6px top padding so they sit optically centred."
+    ],
+    "donts": [
+      "**Don't** use a band colour for anything but its format.",
+      "**Don't** round the corners of containers, buttons, cards or covers; circles are for marks and bubbles only.",
+      "**Don't** add shadows outside the manga sheet.",
+      "**Don't** introduce a second paper colour in the chrome; cream (#f2ece2) is the only paper.",
+      "**Don't** place kicker or eyebrow labels above headings; the ticket below the title carries the facts.",
+      "**Don't** add counts, metrics, rankings or a white page; Scribes is an imprint, not a platform.",
+      "**Don't** bake lettering into panel art."
+    ]
+  }
+}

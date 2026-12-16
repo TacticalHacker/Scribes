@@ -173,8 +173,18 @@ body:not(.show-notes) .notes-only { display: none !important; }
   text-transform: uppercase;
   color: var(--muted);
 }
-.ticket__line { display: block; }
-.ticket__fact + .ticket__fact::before { content: "·"; margin: 0 0.6em; color: var(--quiet); }
+/* Each fact after the format carries its own leading "·". The line clips its
+   left edge, so a fact that wraps to the start of a line loses its dot. */
+.ticket__line { display: flex; flex-wrap: wrap; column-gap: 1.4em; overflow: hidden; }
+.ticket__fact:not(.ticket__format) { margin-left: -1.4em; }
+.ticket__fact:not(.ticket__format)::before {
+  content: "·";
+  display: inline-block;
+  width: 1.4em;
+  text-align: center;
+  letter-spacing: 0;
+  color: var(--quiet);
+}
 .ticket__format { color: var(--cream); }
 .ticket__format::before {
   content: "";
@@ -370,8 +380,8 @@ body:not(.show-notes) .notes-only { display: none !important; }
   position: absolute;
   top: 1.2cqw; right: 1.2cqw;
   padding: 0.3cqw 0.8cqw;
-  background: var(--band-manga);
-  color: #fff;
+  background: var(--band);
+  color: var(--ink);
   font: 600 clamp(10px, 1.3cqw, 12px)/1.3 var(--imprint);
 }
 
