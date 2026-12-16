@@ -56,11 +56,11 @@ For manga, the lettering (dialogue, captions, SFX) stays editable text over the 
 
 - The name is "Scribes".
 - The site must not read as a single-genre or BL-only site. BL manga is one work among many future formats and genres.
-- Each work may bring its own palette. Dev & Kiran uses bottle green against rust.
+- Each work may bring its own palette. A Little Closer uses bottle green against rust.
 
 ## Evidence on Hand
 
-- Work 1: **Dev & Kiran**, a manga in draft.
+- Work 1: **A Little Closer** (もう少し近くへ), a manga in draft about Dev and Kiran.
   - Script: `works/dev-and-kiran/script.md`.
   - Scene 1 has a 12-panel storyboard.
   - There is no art yet.

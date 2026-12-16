@@ -165,6 +165,15 @@
     return p;
   };
 
+  // A work's subtitle (often the title in its original language), tagged with
+  // its language so the right typeface and pronunciation apply.
+  Scribes.subtitle = function (work, tag, cls) {
+    if (!work.subtitle) return null;
+    const s = el(tag || 'span', cls || 'title-sub', work.subtitle);
+    if (work.subtitleLang) s.lang = work.subtitleLang;
+    return s;
+  };
+
   // A three-band paperback cover. The title inside is real text (headingTag).
   Scribes.cover = function (work, opts) {
     opts = opts || {};
@@ -179,6 +188,8 @@
     const mid = el('div', 'cover__title-band');
     const h = el(opts.headingTag || 'h3', 'cover__title', work.title);
     mid.appendChild(h);
+    const coverSub = Scribes.subtitle(work, 'p', 'cover__subtitle');
+    if (coverSub) mid.appendChild(coverSub);
     if (work.writer) mid.appendChild(el('p', 'cover__writer', work.writer));
     cover.appendChild(mid);
 

@@ -1,5 +1,5 @@
 /*
- * Dev & Kiran: a manga by babua.
+ * A Little Closer (もう少し近くへ): a manga by babua, about Dev and Kiran.
  * The source script is script.md in this folder. Dialogue here is taken from it word for word.
  * Art goes in art/ and is referenced as art: 'art/<file>' on a panel.
  *
@@ -8,7 +8,9 @@
 Scribes.work({
   slug: 'dev-and-kiran',
   format: 'manga',
-  title: 'Dev & Kiran',
+  title: 'A Little Closer',
+  subtitle: 'もう少し近くへ',
+  subtitleLang: 'ja',
   writer: 'babua',
   published: '2026-12-16',
   blurb: 'Closing time at the café. Kiran is tired of being managed; Dev has a plan for everything except Kiran.',

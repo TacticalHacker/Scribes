@@ -98,7 +98,7 @@
 
       /* ---------- shared head ---------- */
       function renderHead(work, extra) {
-        document.title = work.title + ' · Scribes';
+        document.title = work.title + (work.subtitle ? ' · ' + work.subtitle : '') + ' · Scribes';
         document.getElementById('bar-title').textContent = work.title;
         document.body.dataset.format = work.format;
 
@@ -106,7 +106,10 @@
         head.appendChild(Scribes.cover(work, { headingTag: 'p' }));
         head.firstChild.setAttribute('aria-hidden', 'true');
         const text = el('div');
-        text.appendChild(el('h1', 'work-head__title', work.title));
+        const h1 = el('h1', 'work-head__title', work.title);
+        const headSub = Scribes.subtitle(work);
+        if (headSub) h1.appendChild(headSub);
+        text.appendChild(h1);
         text.appendChild(Scribes.ticketNode(work));
         if (work.blurb) text.appendChild(el('p', 'work-head__blurb', work.blurb));
         if (extra) extra(text);

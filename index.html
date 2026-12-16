@@ -84,6 +84,8 @@
         const h = el('h1', 'feature__title');
         const a = el('a', null, w.title);
         a.href = readHref(w);
+        const featureSub = Scribes.subtitle(w);
+        if (featureSub) a.appendChild(featureSub);
         h.appendChild(a);
         text.appendChild(h);
         text.appendChild(Scribes.ticketNode(w));

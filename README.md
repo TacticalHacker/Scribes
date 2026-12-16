@@ -47,9 +47,12 @@ Every work is a paperback in the library, and its band colour tells readers the 
    - `blurb`
    - `status` (`ongoing` or `complete`)
    - optionally `palette`: the work's two colours, which show in the cover roundel
+   - optionally `subtitle` and `subtitleLang`: a second title line, such as the title in its original language (`subtitle: 'もう少し近くへ', subtitleLang: 'ja'`). It shows under the title on the cover and in the headings.
 3. Add `'<slug>'` to `works/catalog.js`.
 
 The newest work by `published` date leads the library page.
+
+Japanese subtitles are set in Shippori Mincho, self-hosted as a tiny file that holds only the characters in use. A new Japanese subtitle still shows (in the reader's system mincho) but won't match exactly until the font is re-subset: download it from Google Fonts with `&text=` set to every character in use, save it as `assets/fonts/shippori-mincho-500-subset.woff2`, and update the `unicode-range` in `assets/css/fonts.css`.
 
 ### Prose: stories, novels, posts
 

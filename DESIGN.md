@@ -76,6 +76,12 @@ typography:
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "0.01em"
+  subtitle-ja:
+    fontFamily: "Shippori Mincho, Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, serif"
+    fontSize: "max(16px, 0.3em)"
+    fontWeight: 500
+    lineHeight: 1.35
+    letterSpacing: "0.3em"
   sfx:
     fontFamily: "Bangers, Arial Black, sans-serif"
     fontSize: "calc(var(--size, 6) * 1cqw)"
@@ -234,6 +240,7 @@ Each band is applied through one variable (`--band`) that `[data-format]` sets o
 **Imprint Font:** Josefin Sans (with Futura, Century Gothic, sans-serif), self-hosted as a variable 100 to 700 face. Geometric, high-waisted capitals that sit high on the line, so caps-only lines take a 3 to 6px top padding to sit optically centred.
 **Reading Font:** Literata (with Iowan Old Style, Georgia, serif), roman and italic, for every sentence a reader reads rather than scans.
 **Lettering Fonts:** Comic Neue (400, 700) for bubbles and captions; Bangers for loud sound effects. Both live only inside manga panels.
+**Subtitle Font:** Shippori Mincho 500 (with Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, serif) for Japanese subtitles, chosen through `:lang(ja)`. Self-hosted as a subset of only the characters in use. Latin subtitles use Literata italic.
 
 ### Hierarchy
 - **Display** (700, clamp(48px, 7.2vw, 104px), 0.98, -0.015em): the newest work's title on the library. Mixed case, never spaced.
@@ -245,6 +252,7 @@ Each band is applied through one variable (`--band`) that `[data-format]` sets o
 - **Blurb** (Literata 400, clamp(19px, 1.7vw, 23px), 1.5, max 34ch): the feature blurb; 19px/1.55 at 46ch in the reader head.
 - **Body** (Literata 400, 1.1875rem, 1.72): prose chapters and posts, in a column of about 68ch.
 - **Lettering** (Comic Neue 700, clamp(11px, 2.05cqw, 16px), 1.3): bubbles; 15px fixed on phones.
+- **Subtitle** (inside the h1 as a block line, max(16px, 0.3em) of the title, 1.35, muted): Japanese in Shippori Mincho 500 at 0.3em tracking; Latin in Literata italic. The quiet second voice under a title, never a kicker above it.
 - **SFX** (Bangers, size set per effect in cqw, 0.9, rotated -8deg, cream-white stroke under the fill).
 
 ### Named Rules
@@ -286,7 +294,7 @@ The cover's double hairlines are drawn with inset box-shadows (`inset 0 1.4cqi 0
 ## Components
 
 ### Paperback Cover (signature)
-The imprint's book. A 2:3 block in three rows (25% / 1fr / 25%) sized by container units so it scales as one object. Top band: the format label in Josefin 700 capitals, 0.28em tracking, ink on band. Middle: a cream title band with a double hairline in band colour at top and bottom, the title in Josefin 700 mixed case, and the writer in spaced capitals below. Bottom band: the palette roundel carrying the work's own two colours. The title is real text. On hover in the shelf the cover lifts 6px (0.4s, ease-out), with reduced motion respected.
+The imprint's book. A 2:3 block in three rows (25% / 1fr / 25%) sized by container units so it scales as one object. Top band: the format label in Josefin 700 capitals, 0.28em tracking, ink on band. Middle: a cream title band with a double hairline in band colour at top and bottom, the title in Josefin 700 mixed case, an optional subtitle close beneath it (Shippori Mincho for Japanese, tracked 0.24em; hidden on covers under 130px), and the writer in spaced capitals below. Bottom band: the palette roundel carrying the work's own two colours. The title is real text. On hover in the shelf the cover lifts 6px (0.4s, ease-out), with reduced motion respected.
 
 ### Ticket
 The same facts in the same order everywhere a work appears: format · writer · length · status. Josefin 600 capitals, 0.12em, muted, separated by quiet middots. The first fact (format) is cream and preceded by a band-colour dot. Length is pages for manga, chapters for novels, minutes for stories and posts; a post's status is its date, and a manga with no drawn panels reads "Storyboard". Two lines: format · writer, then length · status. Counts keep their unit with a non-breaking space ("2 pages"), and when a line wraps, the fact that starts the new line drops its middot (the line clips its left edge).
