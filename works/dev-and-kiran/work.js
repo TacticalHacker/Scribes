@@ -40,11 +40,12 @@ Scribes.work({
         {
           grid: [4, 2, 3, 1],
           art: 'art/cast/kiran-tired.webp',
+          backdrop: 'art/setting/cafe.webp', backdropFocus: '46% 50%',
           focus: '50% 0%',
           shot: 'Kiran, chin low, tired eyes, not looking up.',
           bubbles: [
-            { who: 'Kiran', text: 'I told my boss I can\'t keep working nights.', at: 'top-left', w: 74 },
-            { who: 'Kiran', text: 'He asked if I\'d tried going to bed earlier.', at: [100, 40], tail: 'b', w: 66 },
+            { who: 'Kiran', text: 'I told my boss I can\'t keep working nights.', at: 'top-left', tail: 'bl', w: 50 },
+            { who: 'Kiran', text: 'He asked if I\'d tried going to bed earlier.', at: 'top-right', tail: 'br', w: 44 },
           ],
         },
         {
@@ -57,6 +58,7 @@ Scribes.work({
         {
           grid: [4, 3, 3, 1],
           art: 'art/cast/kiran-smirk.webp',
+          backdrop: 'art/setting/cafe.webp', backdropFocus: '46% 50%',
           focus: '50% 0%',
           shot: 'Kiran, one raised eyebrow.',
           bubbles: [{ who: 'Kiran', text: 'If you make me a list, I\'ll put it in your tip jar and leave.', at: 'top-right', tail: 'bl', w: 72 }],
@@ -86,16 +88,18 @@ Scribes.work({
         {
           grid: [1, 2, 4, 1],
           art: 'art/cast/dev-smiling.webp',
+          backdrop: 'art/setting/cafe.webp', backdropFocus: '6% 50%',
           focus: '50% 38%',
           shot: 'Dev, small smile, watching him.',
           bubbles: [
             { who: 'Dev', text: 'I can tell.', at: 'top-left' },
-            { who: 'Dev', text: 'You haven\'t made fun of my playlist once tonight.', at: [100, 62], tail: 'bl', w: 40 },
+            { who: 'Dev', text: 'You haven\'t made fun of my playlist once tonight.', at: [0, 100], tail: 'br', w: 31 },
           ],
         },
         {
           grid: [5, 2, 2, 1],
           art: 'art/cast/kiran-laughing.webp',
+          backdrop: 'art/setting/cafe.webp', backdropFocus: '46% 50%',
           focus: '50% 30%',
           shot: 'Kiran laughs, eyes closed.',
           sfx: [{ text: 'ha', at: [80, 20], size: 6, rotate: -12 }],
@@ -142,6 +146,7 @@ Scribes.work({
         {
           grid: [5, 1, 2, 1],
           art: 'art/cast/dev-startled.webp',
+          backdrop: 'art/setting/cafe.webp', backdropFocus: '6% 50%',
           focus: '50% 35%',
           shot: 'Dev, caught off guard: eyes wide, ears going red. (Sheet: Startled.)',
         },
@@ -156,6 +161,7 @@ Scribes.work({
         {
           grid: [5, 2, 2, 1],
           art: 'art/cast/kiran-smirk.webp',
+          backdrop: 'art/setting/cafe.webp', backdropFocus: '46% 50%',
           focus: '50% 30%',
           shot: 'Kiran, deadpan, one raised eyebrow. (Sheet: Knowing Smirk.)',
           bubbles: [{ who: 'Kiran', text: 'Very smooth.', at: 'top-right', tail: 'bl' }],
@@ -163,6 +169,7 @@ Scribes.work({
         {
           grid: [5, 3, 2, 1],
           art: 'art/cast/dev-flustered.webp',
+          backdrop: 'art/setting/cafe.webp', backdropFocus: '6% 50%',
           focus: '50% 35%',
           shot: 'Dev standing, looking away, fussing with an apron tie.',
           bubbles: [{ who: 'Dev', text: 'I had a whole speech planned.', at: 'bottom-left', tail: 'tr', w: 74 }],
@@ -185,6 +192,7 @@ Scribes.work({
         {
           grid: [1, 1, 6, 1],
           art: 'art/cast/kiran-intent.webp',
+          backdrop: 'art/setting/cafe.webp', backdropFocus: '46% 50%',
           focus: '50% 42%',
           shot: 'Kiran\'s smile softens. Shoulders loose, looking up at Dev. (Sheet: Unapologetic / Intent.)',
           bubbles: [{ who: 'Kiran', text: 'Then ask me the thing you actually want to ask.', at: 'bottom-left', tail: 'tr', w: 30 }],
@@ -192,6 +200,7 @@ Scribes.work({
         {
           grid: [1, 2, 3, 1],
           art: 'art/cast/dev-asking.webp',
+          backdrop: 'art/setting/cafe.webp', backdropFocus: '6% 50%',
           focus: '50% 35%',
           shot: 'Dev, head slightly lowered, holding steady eye contact. (Sheet: Earnest / Asking.)',
           bubbles: [{ who: 'Dev', text: 'Can I kiss you?', at: 'top-left' }],

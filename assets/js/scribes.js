@@ -343,6 +343,16 @@
     fig.style.setProperty('--panel-ar', Math.min(1.7, Math.max(0.75, ratio)).toFixed(3));
 
     const frame = el('div', 'panel__frame');
+    // Optional: a soft, blurred setting image behind the art, so close-ups drawn on plain paper
+    // still sit inside the scene. The art is multiplied over it; the art file itself is untouched.
+    if (p.art && p.backdrop) {
+      fig.classList.add('panel--backdrop');
+      const bd = el('div', 'panel__backdrop');
+      bd.style.backgroundImage = 'url("works/' + work.slug + '/' + p.backdrop + '")';
+      if (p.backdropFocus) bd.style.backgroundPosition = p.backdropFocus;
+      bd.setAttribute('aria-hidden', 'true');
+      frame.appendChild(bd);
+    }
     if (p.art) {
       fig.classList.add('panel--has-art');
       const img = el('img', 'panel__art');
