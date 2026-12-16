@@ -44,8 +44,8 @@ Scribes.work({
           focus: '50% 0%',
           shot: 'Kiran, chin low, tired eyes, not looking up.',
           bubbles: [
-            { who: 'Kiran', text: 'I told my boss I can\'t keep working nights.', at: 'top-left', tail: 'bl', w: 47 },
-            { who: 'Kiran', text: 'He asked if I\'d tried going to bed earlier.', at: 'top-right', tail: 'br', w: 41 },
+            { who: 'Kiran', text: 'I told my boss I can\'t keep working nights.', at: 'top-left', tail: 'bl', w: 47, wMin: 42 },
+            { who: 'Kiran', text: 'He asked if I\'d tried going to bed earlier.', at: 'top-right', tail: 'br', w: 41, wMin: 42 },
           ],
         },
         {
@@ -93,7 +93,7 @@ Scribes.work({
           shot: 'Dev, small smile, watching him.',
           bubbles: [
             { who: 'Dev', text: 'I can tell.', at: 'top-left' },
-            { who: 'Dev', text: 'You haven\'t made fun of my playlist once tonight.', at: [0, 100], tail: 'br', w: 31 },
+            { who: 'Dev', text: 'You haven\'t made fun of my playlist once tonight.', at: [0, 100], tail: 'br', w: 31, wMin: 38 },
           ],
         },
         {

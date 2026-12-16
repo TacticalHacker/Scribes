@@ -303,6 +303,7 @@
     node.dataset.tail = tail;
 
     if (b.w) { node.style.setProperty('--w', b.w + '%'); node.classList.add('bubble--sized'); }
+    if (b.wMin) node.style.setProperty('--w-min', b.wMin + '%'); // narrowest width on phones (default 52)
     if (b.rotate) node.style.setProperty('--r', b.rotate + 'deg');
 
     // The speaker is always announced to screen readers; sighted readers see it with Notes on.

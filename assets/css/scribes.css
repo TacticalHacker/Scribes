@@ -577,7 +577,7 @@ body:not(.show-notes) .notes-only { display: none !important; }
   .page { display: flex; flex-direction: column; aspect-ratio: auto; gap: 14px; padding: 14px; }
   .panel { aspect-ratio: var(--panel-ar, 1.4); grid-area: auto !important; }
   .bubble { font-size: 15px; max-width: 58%; }
-  .bubble--sized { width: max(var(--w), 52%); max-width: 92%; }
+  .bubble--sized { width: max(var(--w), var(--w-min, 52%)); max-width: 92%; }
   .panel__note { font-size: 14px; padding: 28px 12px 10px; }
   .sfx { font-size: calc(var(--size, 6) * 1.5cqw); }
   .sfx--quiet { font-size: calc(var(--size, 4) * 1.2cqw); }

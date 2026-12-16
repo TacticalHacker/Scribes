@@ -81,7 +81,8 @@ Each manga has `pages`, and each page has `panels`:
 | `shot` | What the panel shows. Readers see it on storyboard panels; the artist sees it under Notes. |
 | `art`, `alt`, `focus` | The image, its description, and the crop focus. |
 | `frame` | `default`, `heavy`, `dark` or `none`. |
-| `bubbles` | `{ kind, who, text, at, tail, w }`. Kinds: `speech`, `thought`, `shout`, `whisper`, `narration`. |
+| `backdrop`, `backdropFocus` | Optional. A setting image (e.g. `art/setting/cafe.webp`) shown as a soft, blurred wall behind art drawn on plain paper, so close-ups sit inside the scene. `backdropFocus` picks which part of it shows (`'6% 50%'`). Pick a light area; the art is multiplied over it and the art file isn't changed. |
+| `bubbles` | `{ kind, who, text, at, tail, w, wMin }`. Kinds: `speech`, `thought`, `shout`, `whisper`, `narration`. `wMin` sets the narrowest width on phones (default 52%) so side-by-side bubbles don't overlap. |
 | `sfx` | `{ text, at, size, rotate, color, quiet }`. Set `quiet: true` for soft ambient sounds. |
 
 Lettering stays live text over the art. Never bake words into images.
