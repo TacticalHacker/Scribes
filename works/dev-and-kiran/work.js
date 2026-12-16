@@ -3,7 +3,7 @@
  * The source script is script.md in this folder. Dialogue here is taken from it word for word.
  * Art goes in art/ and is referenced as art: 'art/<file>' on a panel.
  *
- * Both scenes are storyboarded (no panel art yet). Character designs live in art/cast/.
+ * Both scenes are storyboarded; panels with art: set have it. Designs: art/cast/ (characters), art/setting/ (café, props), art/hands/.
  */
 Scribes.work({
   slug: 'dev-and-kiran',
@@ -25,16 +25,22 @@ Scribes.work({
       panels: [
         {
           grid: [1, 1, 6, 1],
+          art: 'art/setting/cafe.webp',
+          focus: '38% 50%',
           shot: 'Establishing. Rainy café after closing, warm light, chairs up on tables. Kiran alone at the counter, Dev behind it with a cloth.',
           bubbles: [{ kind: 'narration', text: 'Closing time.', at: 'top-left' }],
           sfx: [{ text: 'tap tap tap', at: [96, 40], size: 4, rotate: -4, quiet: true }],
         },
         {
           grid: [1, 2, 3, 1],
+          art: 'art/hands/teacup.webp',
+          focus: '50% 60%',
           shot: 'Close-up: the cup between them. Kiran\'s fingers turning the untouched tea in slow circles.',
         },
         {
           grid: [4, 2, 3, 1],
+          art: 'art/cast/kiran-tired.webp',
+          focus: '50% 0%',
           shot: 'Kiran, chin low, tired eyes, not looking up.',
           bubbles: [
             { who: 'Kiran', text: 'I told my boss I can\'t keep working nights.', at: 'top-left', w: 74 },
@@ -48,6 +54,8 @@ Scribes.work({
         },
         {
           grid: [4, 3, 3, 1],
+          art: 'art/cast/kiran-smirk.webp',
+          focus: '50% 0%',
           shot: 'Kiran, one raised eyebrow.',
           bubbles: [{ who: 'Kiran', text: 'If you make me a list, I\'ll put it in your tip jar and leave.', at: 'top-right', tail: 'bl', w: 72 }],
         },
@@ -71,14 +79,18 @@ Scribes.work({
         },
         {
           grid: [1, 2, 4, 1],
+          art: 'art/cast/dev-smiling.webp',
+          focus: '50% 38%',
           shot: 'Dev, small smile, watching him.',
           bubbles: [
             { who: 'Dev', text: 'I can tell.', at: 'top-left' },
-            { who: 'Dev', text: 'You haven\'t made fun of my playlist once tonight.', at: [100, 45], tail: 'bl', w: 50 },
+            { who: 'Dev', text: 'You haven\'t made fun of my playlist once tonight.', at: [100, 62], tail: 'bl', w: 40 },
           ],
         },
         {
           grid: [5, 2, 2, 1],
+          art: 'art/cast/kiran-laughing.webp',
+          focus: '50% 30%',
           shot: 'Kiran laughs, eyes closed.',
           sfx: [{ text: 'ha', at: [80, 20], size: 6, rotate: -12 }],
         },
@@ -91,11 +103,15 @@ Scribes.work({
         },
         {
           grid: [4, 3, 3, 1],
+          art: 'art/hands/open-palm.webp',
+          focus: '50% 55%',
           shot: 'Dev\'s open hand, palm up on the counter beside the cup.',
           bubbles: [{ who: 'Dev', text: 'This isn\'t advice.', at: 'top-right', w: 56 }],
         },
         {
           grid: [1, 4, 6, 1],
+          art: 'art/hands/taking-hand.webp',
+          focus: '50% 55%',
           shot: 'Kiran reaching for Dev\'s hand, taking it.',
           bubbles: [
             { who: 'Kiran', text: 'Good.', at: [8, 0], tail: 'bl' },
@@ -110,12 +126,16 @@ Scribes.work({
       panels: [
         {
           grid: [1, 1, 4, 1],
+          art: 'art/hands/knuckles.webp',
+          focus: '50% 55%',
           shot: 'Close-up on the counter: Kiran\'s thumb rubbing over Dev\'s knuckles, the cup pushed aside.',
           bubbles: [{ who: 'Kiran', text: 'You can come a little closer, you know.', at: 'top-left', w: 62 }],
         },
         {
           grid: [5, 1, 2, 1],
-          shot: 'Dev, caught off guard: eyes wide, ears going red. (Sheet: Flustered.)',
+          art: 'art/cast/dev-startled.webp',
+          focus: '50% 35%',
+          shot: 'Dev, caught off guard: eyes wide, ears going red. (Sheet: Startled.)',
         },
         {
           grid: [1, 2, 6, 1],
@@ -125,11 +145,15 @@ Scribes.work({
         },
         {
           grid: [1, 3, 3, 1],
+          art: 'art/cast/kiran-smirk.webp',
+          focus: '50% 30%',
           shot: 'Kiran, deadpan, one raised eyebrow. (Sheet: Knowing Smirk.)',
           bubbles: [{ who: 'Kiran', text: 'Very smooth.', at: 'top-right', tail: 'bl' }],
         },
         {
           grid: [4, 3, 3, 1],
+          art: 'art/cast/dev-flustered.webp',
+          focus: '50% 35%',
           shot: 'Dev standing, looking away, fussing with an apron tie.',
           bubbles: [{ who: 'Dev', text: 'I had a whole speech planned.', at: 'top-left', w: 66 }],
         },
@@ -148,11 +172,15 @@ Scribes.work({
       panels: [
         {
           grid: [1, 1, 6, 1],
+          art: 'art/cast/kiran-intent.webp',
+          focus: '50% 42%',
           shot: 'Kiran\'s smile softens. Shoulders loose, looking up at Dev. (Sheet: Unapologetic / Intent.)',
-          bubbles: [{ who: 'Kiran', text: 'Then ask me the thing you actually want to ask.', at: 'top-left', w: 44 }],
+          bubbles: [{ who: 'Kiran', text: 'Then ask me the thing you actually want to ask.', at: 'bottom-left', tail: 'tr', w: 30 }],
         },
         {
           grid: [1, 2, 3, 1],
+          art: 'art/cast/dev-asking.webp',
+          focus: '50% 35%',
           shot: 'Dev, head slightly lowered, holding steady eye contact. (Sheet: Earnest / Asking.)',
           bubbles: [{ who: 'Dev', text: 'Can I kiss you?', at: 'top-left' }],
         },
@@ -171,6 +199,8 @@ Scribes.work({
         },
         {
           grid: [4, 3, 3, 1],
+          art: 'art/hands/spoon.webp',
+          focus: '50% 50%',
           shot: 'The second kiss, deeper. Close on Kiran\'s hand reaching back for the counter edge, knocking the spoon off.',
           bubbles: [{ kind: 'narration', text: 'The second had Kiran reaching behind him for the counter and knocking his spoon to the floor.', at: 'top-right', w: 80 }],
           sfx: [{ text: 'clatter', at: [70, 58], size: 6, rotate: 10 }],
@@ -197,13 +227,17 @@ Scribes.work({
         },
         {
           grid: [4, 2, 3, 1],
+          art: 'art/hands/wrist.webp',
+          focus: '50% 55%',
           shot: 'Close on Kiran\'s hand catching Dev\'s wrist.',
           bubbles: [{ who: 'Kiran', text: 'Leave it.', at: 'top-right', tail: 'bl' }],
         },
         {
           grid: [1, 3, 6, 2],
+          art: 'art/cast/counter.webp',
+          focus: '50% 40%',
           shot: 'Final panel: Kiran pulls Dev back by the apron strings, close, grinning; Dev flustered and giving in. (Reference: the counter scene on the design sheet.)',
-          bubbles: [{ who: 'Kiran', text: 'I can make fun of your playlist tomorrow.', at: 'top-right', tail: 'bl', w: 40 }],
+          bubbles: [{ who: 'Kiran', text: 'I can make fun of your playlist tomorrow.', at: [50, 0], tail: 'br', w: 28 }],
         },
       ],
     },
@@ -227,6 +261,8 @@ Scribes.work({
         { name: 'Focused', art: 'art/cast/dev-focused.webp' },
         { name: 'Flustered', art: 'art/cast/dev-flustered.webp' },
         { name: 'Earnest / asking', art: 'art/cast/dev-asking.webp' },
+        { name: 'Softly smiling', art: 'art/cast/dev-smiling.webp' },
+        { name: 'Startled', art: 'art/cast/dev-startled.webp' },
       ],
     },
     {
@@ -240,6 +276,7 @@ Scribes.work({
         { name: 'Knowing smirk', art: 'art/cast/kiran-smirk.webp' },
         { name: 'Tired', art: 'art/cast/kiran-tired.webp' },
         { name: 'Intent', art: 'art/cast/kiran-intent.webp' },
+        { name: 'Laughing', art: 'art/cast/kiran-laughing.webp' },
       ],
       swatches: [
         { name: 'Overshirt', hex: '#b4532a' },
@@ -256,6 +293,12 @@ Scribes.work({
       image: 'art/cast/design-sheet.webp',
       alt: 'The Dev and Kiran character design sheet: full figures, expressions, height lineup and the counter scene.',
       text: 'The final character designs. Match faces, builds and wardrobe to this sheet.',
+    },
+    {
+      title: 'Setting and props',
+      image: 'art/setting/cafe-sheet.webp',
+      alt: 'The café after closing, with the teacup, teaspoon, phone and stool designs.',
+      text: 'The café after closing and the props that recur: the leaf-motif teacup, the teaspoon, Dev\'s phone and the round stools.',
     },
     {
       title: 'Their dynamic',
